@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestra Navidad 2026</title>
+<meta name="claude:search" content="Recetario interactivo para Nochebuena y Navidad con recetas paso a paso, casillas de progreso y lista de la compra unificada. Incluye planificación de cocina con horarios que se recalculan según la hora de la cena y de la comida. Estética de carta de restaurante en verde bosque, burdeos y crema, pensada para el móvil.">
+
+<meta name="theme-color" content="#1f3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1f3a2e; --forest-2:#2c4d3e; --burgundy:#5c1a26; --burgundy-2:#7a2635;
+  --cream:#f6efe2; --paper:#fbf8f2; --card:#fffdf9; --gold:#b08d4a; --gold-soft:#e8dcc2;
+  --ink:#2a2420; --muted:#6f655b; --line:#e6dccb; --ok:#3f6b4f;
+  --serif:"Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r:14px; --shadow:0 1px 2px rgba(42,36,32,.06), 0 6px 22px rgba(42,36,32,.07);
+  --nav-h:64px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .4em;color:var(--forest)}
+h1{font-size:clamp(2.3rem,7vw,3.6rem);letter-spacing:.01em}
+h2{font-size:clamp(1.6rem,4.5vw,2.1rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 .8em}
+a{color:var(--burgundy)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.eyebrow{font:600 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border:0;margin:22px auto;max-width:280px;opacity:.7}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-family:var(--serif);font-size:1.3rem;color:var(--forest);font-weight:600;text-decoration:none}
+.brand span{color:var(--gold)}
+.topnav{display:none;gap:4px}
+.topnav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.92rem}
+.topnav a[aria-current="page"]{background:var(--forest);color:#fff}
+
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px rgba(0,0,0,.05)}
+.bottomnav ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr);max-width:640px}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--nav-h);text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:500}
+.bottomnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.bottomnav a[aria-current="page"]{color:var(--burgundy)}
+.bottomnav a[aria-current="page"] svg{stroke-width:2}
+@media (min-width:900px){
+  .topnav{display:flex}
+  .bottomnav{display:none}
+  body{padding-bottom:40px}
+}
+
+/* generic */
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}*{transition:none!important}}
+.section{padding:26px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;font-size:.92rem;text-decoration:none;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--forest);color:#fff;border-color:var(--forest)}
+.btn.primary:hover{background:var(--forest-2)}
+.btn.wine{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:36px;padding:0 12px;font-size:.84rem}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--cream);border:1px solid var(--line);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.chip.gold{background:#f6ecd8;border-color:var(--gold-soft);color:#7d6230}
+.chip.wine{background:#f6e7ea;border-color:#ead0d5;color:var(--burgundy)}
+.chip.green{background:#e7efe9;border-color:#d3e1d7;color:var(--forest)}
+.progress{height:8px;background:var(--cream);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--forest),var(--gold));border-radius:999px;transition:width .4s ease}
+.notice{padding:12px 14px;border-radius:12px;background:#fbf2e0;border:1px solid var(--gold-soft);font-size:.9rem}
+.notice.warn{background:#f8e9ec;border-color:#ead0d5}
+
+/* home */
+.hero{background:radial-gradient(1200px 400px at 50% -10%,#2c4d3e 0%,var(--forest) 60%);color:#f3ecde;padding:46px 0 52px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--burgundy),var(--gold),var(--burgundy))}
+.hero h1{color:#fff;margin:.25em 0 .15em}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero p{color:#d9d1c0;margin:0}
+.hero .ornament{width:120px;height:18px;margin:14px auto 0;opacity:.8}
+.guests{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px;border:1px solid rgba(232,220,194,.35);border-radius:999px;font-size:.9rem;color:#efe6d4}
+.grid-2{display:grid;gap:18px;grid-template-columns:1fr}
+.grid-4{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.grid-2{grid-template-columns:1fr 1fr}.grid-4{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;gap:6px;padding:16px;text-decoration:none;color:var(--ink);min-height:110px}
+.tile b{font-family:var(--serif);font-size:1.25rem;color:var(--forest);font-weight:600}
+.tile svg{width:26px;height:26px;stroke:var(--burgundy);fill:none;stroke-width:1.5}
+.menu-sum{padding:22px}
+.menu-sum h3{margin-bottom:2px}
+.menu-sum .date{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.menu-sum h4{font:600 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+.menu-sum ul{list-style:none;margin:0;padding:0}
+.menu-sum li{font-family:var(--serif);font-size:1.12rem;padding:2px 0;color:var(--ink)}
+.menu-sum li small{font-family:var(--sans);font-size:.75rem;color:var(--burgundy);margin-left:6px}
+.stat{padding:18px}
+.stat .num{font-family:var(--serif);font-size:2rem;color:var(--forest);font-weight:600;line-height:1}
+.stat .lbl{font-size:.84rem;color:var(--muted);margin:4px 0 10px}
+
+/* menus */
+.menu-head{text-align:center;padding:34px 0 8px}
+.menu-head .date{color:var(--muted)}
+.course{margin:26px 0 8px;display:flex;align-items:center;gap:14px}
+.course h3{margin:0;font-size:1.5rem;color:var(--burgundy)}
+.course::after{content:"";flex:1;height:1px;background:var(--line)}
+.dish-grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:640px){.dish-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.dish-grid{grid-template-columns:1fr 1fr 1fr}}
+.dish{overflow:hidden;display:flex;flex-direction:column}
+.photo{position:relative;aspect-ratio:4/3;background:var(--cream);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.02) contrast(1.02)}
+.photo .ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:radial-gradient(circle at 30% 20%,#2c4d3e,var(--forest));color:var(--gold-soft);text-align:center;padding:14px}
+.photo .ph b{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--gold)}
+.photo .ph span{font-family:var(--serif);font-size:1.1rem;color:#efe6d4}
+.photo.failed img{display:none}
+.photo.failed .ph{display:flex}
+.photo .credit{position:absolute;right:6px;bottom:6px;font-size:.66rem;background:rgba(0,0,0,.45);color:#fff;padding:2px 7px;border-radius:999px;text-decoration:none}
+.photo.failed .credit{display:none}
+.photo .serves{position:absolute;left:10px;top:10px}
+.dish-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dish-body h4{font-size:1.4rem;margin:0;color:var(--forest)}
+.dish-body p{margin:0;color:var(--muted);font-size:.93rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.dish-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.mini-prog{flex:1;max-width:120px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:none}
+.modal.open{display:block}
+.modal .scrim{position:absolute;inset:0;background:rgba(20,18,16,.55);animation:fade .25s}
+.sheet{position:absolute;inset:0;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:up .3s ease}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:860px){.sheet{inset:3vh auto 3vh 50%;width:820px;transform:translateX(-50%);border-radius:18px;animation:fade .3s}}
+.sheet-close{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:rgba(251,248,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.sheet-close .t{font-family:var(--serif);font-size:1.1rem;color:var(--forest);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icon-btn svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.rx-photo{aspect-ratio:16/9}
+.rx{padding:20px 20px 40px}
+.rx h2{margin-top:4px}
+.rx h3{margin:26px 0 10px;font-size:1.35rem;color:var(--burgundy);display:flex;align-items:center;gap:10px}
+.rx h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.rx .lead{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+@media (min-width:600px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact span{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fact b{font-family:var(--serif);font-size:1.15rem;color:var(--forest);font-weight:600}
+.ing-group{font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
+.ing-list{list-style:none;margin:0;padding:0}
+.ing-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ing-list li .opt{font-size:.72rem;color:var(--burgundy);margin-left:6px}
+.bullets{margin:0;padding-left:1.1em}
+.bullets li{margin:0 0 6px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step-h{font-family:var(--serif);font-size:1.15rem;color:var(--forest);margin:18px 0 6px;font-weight:600}
+.step{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px;transition:background .2s,opacity .2s}
+.step input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--forest)}
+.step label{flex:1;cursor:pointer}
+.step .n{font-family:var(--serif);font-weight:700;color:var(--gold);margin-right:6px}
+.step b.st{display:block;color:var(--forest);font-weight:600;margin-bottom:2px}
+.step.done{background:#f1f5f2;opacity:.75}
+.step.done label{text-decoration:line-through;text-decoration-color:rgba(42,36,32,.35)}
+.rx-prog{position:sticky;top:65px;z-index:4;background:var(--paper);padding:8px 0 10px;display:flex;align-items:center;gap:10px}
+.rx-prog .progress{flex:1}
+.box{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.box.adj{background:#fbf3e3;border-color:var(--gold-soft)}
+.box.err{background:#fbf0f1;border-color:#ecd5da}
+
+/* shopping */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:38px;padding:0 14px;font-size:.86rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--forest);color:#fff}
+.field{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px}
+.search{flex:1;min-width:180px}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.88rem}
+.toggle input{width:20px;height:20px;accent-color:var(--forest)}
+.shop-summary{padding:16px;display:grid;gap:10px}
+.shop-summary .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cat{margin-top:22px}
+.cat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 8px;border-bottom:2px solid var(--forest)}
+.cat-head h3{margin:0;font-size:1.3rem}
+.cat-head .c{font-size:.8rem;color:var(--muted)}
+.item{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.item .chk{width:26px;height:26px;margin-top:2px;accent-color:var(--forest)}
+.item .name{font-weight:500}
+.item .qty{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.86rem;color:var(--muted)}
+.item .qty b{color:var(--ink);font-weight:600}
+.item .acts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.item .acts .btn{min-height:34px;padding:0 11px;font-size:.78rem}
+.item>label{min-width:0}
+.item .uses{grid-column:2;font-size:.84rem;color:var(--muted);background:var(--cream);border-radius:10px;padding:8px 10px;display:none}
+.item.show-uses .uses{display:block}
+.item.bought .name,.item.home .name{text-decoration:line-through;color:var(--muted)}
+.item.home{background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(176,141,74,.06) 10px 20px)}
+.badge-opt{font-size:.68rem;padding:2px 7px;border-radius:999px;background:#f6e7ea;color:var(--burgundy);margin-left:6px;vertical-align:middle}
+.badge-day{font-size:.68rem;padding:2px 7px;border-radius:999px;background:#e7efe9;color:var(--forest);margin-left:4px;vertical-align:middle}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+
+/* plan */
+.times{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.times label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
+.times input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper);font-size:1.1rem;color:var(--ink)}
+.block{margin-top:26px}
+.block-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--burgundy);padding-bottom:6px;margin-bottom:8px}
+.block-head h3{margin:0;color:var(--burgundy)}
+.task{display:grid;grid-template-columns:auto 64px 1fr;gap:10px;align-items:start;padding:12px 4px;border-bottom:1px solid var(--line)}
+.task input{width:24px;height:24px;margin-top:2px;accent-color:var(--forest)}
+.task time{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--forest);line-height:1.2}
+.task .tt{font-weight:500}
+.task .td{font-size:.87rem;color:var(--muted);margin-top:2px}
+.task .tm{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.task>div{min-width:0}
+.tm .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.task.done{opacity:.55}
+.task.done .tt{text-decoration:line-through}
+
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.dlg.open{display:flex}
+.dlg .scrim{position:absolute;inset:0;background:rgba(20,18,16,.5)}
+.dlg .box{position:relative;max-width:440px;width:100%;padding:22px;box-shadow:var(--shadow)}
+.dlg .box h3{margin-bottom:8px}
+.dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.dlg textarea,.dlg input,.dlg select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);margin-top:6px}
+.dlg label{display:block;font-size:.85rem;color:var(--muted);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--forest);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:30px 18px}
+
+/* print: only the shopping list */
+.print-only{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;padding:0;font-size:11pt}
+  .topbar,.bottomnav,.modal,.dlg,.toast,footer,.no-print,.view:not(#v-compra){display:none!important}
+  #v-compra{display:block!important;animation:none}
+  .print-only{display:block}
+  .card{box-shadow:none;border:0}
+  .item{grid-template-columns:auto 1fr;padding:5px 0;break-inside:avoid}
+  .item .acts,.item .uses{display:none!important}
+  .item .chk{width:14px;height:14px}
+  .cat{break-inside:auto;margin-top:12px}
+  .cat-head{border-bottom:1px solid #000}
+  h3{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Saltar al contenido</a>
+
+<header class="topbar no-print">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Nuestra Navidad <span>2026</span></a>
+    <nav class="topnav" aria-label="Principal" id="topnav"></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="view" id="v-inicio" aria-labelledby="h-inicio"></section>
+  <section class="view" id="v-nochebuena" aria-label="Menú de Nochebuena"></section>
+  <section class="view" id="v-navidad" aria-label="Menú de Navidad"></section>
+  <section class="view" id="v-compra" aria-label="Lista de la compra"></section>
+  <section class="view" id="v-plan" aria-label="Planificación de cocina"></section>
+</main>
+
+<footer class="no-print">Fotografías: Wikimedia Commons (licencias libres; autoría y licencia en el enlace de cada foto). Todo el progreso se guarda en este dispositivo.</footer>
+
+<nav class="bottomnav no-print" aria-label="Navegación">
+  <ul id="bottomnav"></ul>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="rx-title">
+  <div class="scrim" data-close></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+  <div class="scrim" data-dlg-cancel></div>
+  <div class="box card" id="dlg-box"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   1. DATOS CENTRALIZADOS — única fuente para recetas, lista
+      de la compra y planificación
+   ========================================================= */
+
+const COMMONS = f => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=900";
+const COMMONS_PAGE = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f);
+
+const CATS = [
+  {id:1, n:"Carnicería"}, {id:2, n:"Pescadería y marisco"}, {id:3, n:"Charcutería"},
+  {id:4, n:"Frutas y verduras"}, {id:5, n:"Lácteos y huevos"}, {id:6, n:"Panadería y hojaldres"},
+  {id:7, n:"Conservas y aperitivos"}, {id:8, n:"Pasta, harinas y despensa"}, {id:9, n:"Frutos secos"},
+  {id:10, n:"Bebidas e ingredientes para cocinar"}, {id:11, n:"Aceites, especias y condimentos"}
+];
+
+/* Catálogo de ingredientes.
+   u: unidad base (g | ml | ud) · un: [singular, plural] para unidades
+   pack: formato comercial {s: tamaño en unidad base, l: etiqueta}
+   round: redondeo al alza para venta al peso · buy: texto fijo de compra
+   cs: «cantidad suficiente» (al gusto) · home: se asume que hay en casa */
+const ING = {
+  /* 1 Carnicería */
+  cordero:{n:"Pierna de cordero lechal (800 g – 1 kg)",c:1,u:"ud",un:["pierna","piernas"],note:"Pedir que corten la punta del jarrete para que quepa en la bandeja."},
+  carcasa:{n:"Carcasas de pollo",c:1,u:"ud",un:["carcasa","carcasas"]},
+  gallina:{n:"Muslo de gallina",c:1,u:"ud",un:["muslo","muslos"]},
+  rodilla:{n:"Hueso de rodilla de ternera",c:1,u:"ud",un:["hueso","huesos"],note:"Pedir que lo partan en 2–3 trozos: se tuesta mejor y suelta más gelatina."},
+  cana:{n:"Hueso de caña de ternera (con tuétano)",c:1,u:"ud",un:["hueso","huesos"],note:"Pedirlo en rodajas de 4–5 cm."},
+  morcillo:{n:"Morcillo de ternera",c:1,u:"g",round:50},
+  panceta:{n:"Panceta fresca (sin curar)",c:1,u:"g",round:50},
+  pic_cerdo:{n:"Carne picada de cerdo",c:1,u:"g",round:50,note:"No es equivalente a la de ternera: se compran por separado para mantener la proporción 50/50."},
+  pic_ternera:{n:"Carne picada de ternera",c:1,u:"g",round:50},
+  /* 2 Pescadería */
+  gamba_gr:{n:"Gambas grandes crudas, enteras (con cabeza)",c:2,u:"ud",un:["gamba","gambas"],note:"No confundir con las gambas peladas de los volovanes. Calibre grande (≈25–30 g/ud)."},
+  gamba_pel:{n:"Gambas peladas crudas",c:2,u:"g",pack:{s:250,l:"bolsa congelada ~250 g (o 200 g frescas)"},note:"Si son congeladas, descongelar en nevera la noche del 24."},
+  almeja:{n:"Almejas vivas",c:2,u:"g",round:100,note:"Suma las almejas a la marinera (300 g) y las 6 de la zarzuela (≈60 g)."},
+  rape:{n:"Rape (lomo limpio, sin espina)",c:2,u:"g",round:50},
+  merluza:{n:"Merluza (lomo)",c:2,u:"g",round:50},
+  calamar:{n:"Calamar pequeño (limpio)",c:2,u:"ud",un:["calamar","calamares"]},
+  langostino:{n:"Langostinos crudos",c:2,u:"ud",un:["langostino","langostinos"]},
+  cigala:{n:"Cigalas",c:2,u:"ud",un:["cigala","cigalas"]},
+  mejillon:{n:"Mejillones",c:2,u:"ud",un:["mejillón","mejillones"],note:"Si solo los venden en malla de 1 kg, se cuecen los sobrantes al vapor aparte."},
+  /* 3 Charcutería */
+  jamon_ib:{n:"Jamón ibérico loncheado",c:3,u:"g",round:10,note:"Mejor cortado a cuchillo en la charcutería que envasado."},
+  foie:{n:"Foie / micuit",c:3,u:"g",round:10,buy:"1 pieza o tarrina de 100–130 g"},
+  jamon_taco:{n:"Jamón serrano en taquitos",c:3,u:"g",pack:{s:50,l:"sobre de taquitos ~50 g"}},
+  hueso_jamon:{n:"Hueso pequeño de jamón (punta o caña)",c:3,u:"ud",un:["hueso","huesos"],note:"Lavarlo y raspar la parte amarillenta o rancia."},
+  /* 4 Frutas y verduras */
+  tomate_untar:{n:"Tomates de untar (de colgar / ramallet)",c:4,u:"ud",un:["tomate","tomates"]},
+  cebolla:{n:"Cebollas",c:4,u:"ud",un:["cebolla","cebollas"],note:"2 grandes (cordero y caldo) + 1 mediana (almejas y zarzuela)."},
+  ajo:{n:"Ajo",c:4,u:"ud",un:["diente","dientes"],pack:{s:10,l:"cabeza de ajo"}},
+  perejil:{n:"Perejil fresco",c:4,cs:true,buy:"1 manojo grande (para todo el menú)"},
+  patata:{n:"Patatas (para asar)",c:4,u:"g",round:100,note:"Variedad de textura firme (Monalisa, Agria)."},
+  puerro:{n:"Puerros",c:4,u:"ud",un:["puerro","puerros"]},
+  zanahoria:{n:"Zanahorias",c:4,u:"ud",un:["zanahoria","zanahorias"]},
+  apio:{n:"Apio",c:4,u:"ud",un:["rama","ramas"],buy:"2 ramas (o 1 manojo pequeño)"},
+  nabo:{n:"Nabo",c:4,u:"ud",un:["nabo","nabos"]},
+  chirivia:{n:"Chirivía",c:4,u:"ud",un:["chirivía","chirivías"]},
+  chalota:{n:"Chalota",c:4,u:"ud",un:["chalota","chalotas"]},
+  champinon:{n:"Champiñones grandes",c:4,u:"ud",un:["champiñón","champiñones"],buy:"6 grandes (≥5 cm) o 1 bandeja de champiñón «para rellenar»"},
+  limon:{n:"Limones",c:4,u:"ud",un:["limón","limones"],note:"Sin encerar si es posible: se usa la ralladura en la mousse."},
+  romero:{n:"Romero fresco",c:4,u:"ud",un:["ramita","ramitas"],buy:"1 bandeja o manojo pequeño"},
+  tomillo:{n:"Tomillo fresco",c:4,u:"ud",un:["ramita","ramitas"],buy:"1 bandeja o manojo pequeño"},
+  frambuesa:{n:"Frambuesas frescas",c:4,u:"ud",un:["frambuesa","frambuesas"],buy:"1 tarrina de 125 g"},
+  /* 5 Lácteos y huevos */
+  nata_m:{n:"Nata para montar 35 % M.G.",c:5,u:"ml",pack:{s:200,l:"brik de 200 ml"},note:"No es la nata para cocinar: con menos de 30 % de grasa no monta."},
+  nata_c:{n:"Nata para cocinar",c:5,u:"ml",pack:{s:200,l:"brik de 200 ml"},note:"Distinta de la nata para montar."},
+  leche:{n:"Leche entera",c:5,u:"ml",pack:{s:1000,l:"brik de 1 L"}},
+  huevo:{n:"Huevos (talla L)",c:5,u:"ud",un:["huevo","huevos"],pack:{s:6,l:"media docena"},note:"2 se usan solo como yemas (crema de turrón)."},
+  mantequilla:{n:"Mantequilla",c:5,u:"g",pack:{s:125,l:"pastilla de 125 g"}},
+  yogur:{n:"Yogur griego natural sin azúcar",c:5,u:"g",pack:{s:125,l:"yogur de 125 g"}},
+  /* 6 Panadería y hojaldres */
+  pan_cristal:{n:"Pan de cristal",c:6,u:"ud",un:["pieza","piezas"]},
+  tostaditas:{n:"Tostaditas (para el foie)",c:6,cs:true,buy:"1 paquete"},
+  volovan:{n:"Volovanes de hojaldre",c:6,u:"ud",un:["volován","volovanes"],buy:"1 caja (≥6 ud, tamaño mediano)"},
+  pan_rebanada:{n:"Pan para tostar (picada)",c:6,u:"ud",un:["rebanada","rebanadas"],buy:"1 rebanada del pan del día (o 1 panecillo)"},
+  /* 7 Conservas y aperitivos */
+  anchoas:{n:"Anchoas del Cantábrico en aceite",c:7,u:"ud",un:["lata","latas"],buy:"1 lata (6–8 filetes)"},
+  patatas_bolsa:{n:"Patatas fritas de bolsa",c:7,u:"g",pack:{s:150,l:"bolsa de 150 g"}},
+  cebolla_car:{n:"Cebolla caramelizada",c:7,cs:true,buy:"1 tarro pequeño"},
+  croquetas:{n:"Croquetas de jamón ibérico (compradas)",c:7,u:"ud",un:["croqueta","croquetas"],buy:"1 bandeja de ≥9 ud (refrigeradas o congeladas)"},
+  tomate_trit:{n:"Tomate triturado",c:7,u:"g",pack:{s:400,l:"lata de 400 g"}},
+  /* 8 Pasta, harinas y despensa */
+  galets:{n:"Galets grandes de Navidad",c:8,u:"g",pack:{s:500,l:"paquete de 500 g"}},
+  harina:{n:"Harina de trigo",c:8,cs:true,buy:"1 paquete (si no hay en casa)"},
+  pan_rallado:{n:"Pan rallado",c:8,u:"g",pack:{s:250,l:"paquete de 250 g"}},
+  digestive:{n:"Galletas digestive",c:8,u:"g",pack:{s:400,l:"paquete ~400 g"},note:"1 galleta ≈ 15 g."},
+  condensada:{n:"Leche condensada",c:8,u:"g",pack:{s:370,l:"lata de 370 g (o tubo de 170 g)"}},
+  turron:{n:"Turrón blando de Jijona",c:8,u:"g",pack:{s:300,l:"tableta (150–300 g)"}},
+  chocolate:{n:"Chocolate negro 85 %",c:8,u:"g",pack:{s:100,l:"tableta de 100 g"}},
+  agua:{n:"Agua",c:8,u:"ml",home:true,buy:"Del grifo (o mineral si el agua es muy calcárea)"},
+  /* 9 Frutos secos */
+  almendra:{n:"Almendras tostadas sin sal",c:9,u:"g",pack:{s:100,l:"bolsa de 100 g"},note:"5 almendras ≈ 6 g."},
+  avellana:{n:"Avellanas tostadas",c:9,u:"g",pack:{s:100,l:"bolsa de 100 g"}},
+  /* 10 Bebidas e ingredientes para cocinar */
+  vino:{n:"Vino blanco seco (para cocinar)",c:10,u:"ml",pack:{s:750,l:"botella de 75 cl"}},
+  brandy:{n:"Brandy o coñac",c:10,u:"ml",buy:"1 botellín de 20 cl (o la botella de casa)"},
+  caldo_carne:{n:"Caldo de carne",c:10,u:"ml",pack:{s:1000,l:"brik de 1 L"},note:"Alternativa sin comprar: 200 ml del caldo tostado del día 23 (es más sabroso)."},
+  fumet:{n:"Fumet de pescado y marisco",c:10,u:"ml",pack:{s:1000,l:"brik de 1 L"},note:"El sobrante se congela en raciones."},
+  /* 11 Aceites, especias y condimentos */
+  aove:{n:"Aceite de oliva virgen extra",c:11,cs:true,buy:"1 botella de 1 L"},
+  aceite_freir:{n:"Aceite para freír (girasol alto oleico)",c:11,cs:true,buy:"1 botella de 1 L"},
+  sal:{n:"Sal fina",c:11,cs:true,buy:"1 paquete"},
+  sal_gruesa:{n:"Sal gruesa",c:11,cs:true,buy:"1 paquete de 1 kg"},
+  pimienta:{n:"Pimienta negra en grano (molinillo)",c:11,cs:true,buy:"1 molinillo"},
+  pimenton:{n:"Pimentón dulce",c:11,cs:true,buy:"1 bote"},
+  azafran:{n:"Azafrán en hebras",c:11,cs:true,buy:"1 sobre de hebras"}
+};
+
+/* Utilidades de recetas */
+const I = (i, q, t, extra) => Object.assign({i, q, t}, extra || {});
+const H = h => ({h});
+const S = (st, d) => ({st, d});
+
+/* Recetas. day: nb | nav · course: ent | pri | pos */
+const RECIPES = [
+/* ---------------- NOCHEBUENA · ENTRANTES ---------------- */
+{ id:"jamon", day:"nb", course:"ent", simple:true, name:"Jamón ibérico",
+  short:"Loncheado fino y a temperatura ambiente, para que la grasa brille.",
+  serv:"3 personas (compartir)", prep:10, cook:0, rest:"20–30 min de atemperado", diff:"Sin elaboración",
+  img:"Plato_de_jamon_iberico_2014.jpg",
+  items:[I("jamon_ib",150,"150 g de jamón ibérico loncheado")],
+  steps:[S("Atemperar","Sacar el sobre de la nevera 20–30 min antes. La grasa debe verse translúcida y brillante; si está opaca y blanca, aún está fría."),
+         S("Emplatar","Plato llano a temperatura ambiente; lonchas extendidas en una sola capa, ligeramente superpuestas en abanico. No amontonar.")],
+  tips:["150 g para 3 son ≈50 g por persona: una ración generosa como uno de siete entrantes.","Si viene envasado al vacío, abrirlo 10 min antes de servir y separar las lonchas con cuidado."],
+  errors:["Servirlo recién salido de la nevera: pierde aroma y la grasa queda sebosa.","Emplatarlo con más de 45 min de antelación: se reseca."],
+  storage:"Envasado: nevera hasta la fecha. Cortado a cuchillo: consumir en 24–48 h, envuelto en papel de charcutería.",
+  plating:"Plato blanco o pizarra; ninguna guarnición. Opcional: unas gotas de AOVE no son necesarias en un buen ibérico."},
+{ id:"foie", day:"nb", course:"ent", simple:true, name:"Foie o micuit con cebolla caramelizada",
+  short:"Lonchas frías sobre tostadita con un punto de cebolla caramelizada.",
+  serv:"3 personas (compartir)", prep:10, cook:0, rest:"—", diff:"Sin elaboración",
+  img:"Terrine_foie_gras.jpg",
+  items:[I("foie",100,"100 g de foie o micuit"), I("tostaditas",null,"Tostaditas (≈9–12 ud)"), I("cebolla_car",null,"Cebolla caramelizada (≈3 cucharadas)")],
+  steps:[S("Cortar frío","Cortar el micuit recién sacado de la nevera con un cuchillo de hoja fina mojado en agua caliente y secado, en 6 lonchas de ≈1 cm. Limpiar y recalentar la hoja entre corte y corte."),
+         S("Atemperar 10 min","Dejar las lonchas 10 min fuera de la nevera: ganan cremosidad sin derretirse."),
+         S("Montar al servir","Tostadita + loncha de foie + media cucharadita de cebolla caramelizada. Montarlas en el momento para que la tostada no se ablande.")],
+  tips:["Un pellizco de sal en escamas o pimienta recién molida sobre el foie realza el sabor.","Si es foie mi-cuit en tarro, sacarlo con el tarro boca abajo bajo agua tibia 10 s."],
+  errors:["Cortarlo templado: se aplasta y se rompe.","Montar las tostadas con antelación: se reblandecen."],
+  storage:"Una vez abierto, nevera 2–3 días bien envuelto en film en contacto.",
+  plating:"Plato alargado; tostadas alineadas, cebolla en quenelle pequeña al lado para que cada uno se sirva."},
+{ id:"anchoas", day:"nb", course:"ent", simple:true, name:"Anchoas del Cantábrico",
+  short:"Filetes enteros con su aceite, frías pero no heladas.",
+  serv:"3 personas (compartir)", prep:5, cook:0, rest:"—", diff:"Sin elaboración",
+  img:"Anchoas.jpg",
+  items:[I("anchoas",1,"1 lata de 6–8 anchoas")],
+  steps:[S("Templar la lata","Sacar la lata de la nevera 15 min antes; el aceite frío se solidifica y empaña el sabor."),
+         S("Emplatar","Sacar los filetes con un tenedor fino, colocarlos paralelos en un plato pequeño y napar con 1–2 cucharadas de su propio aceite.")],
+  tips:["Combinan muy bien sobre el pan con tomate: ponerlas al lado para que cada uno monte su bocado."],
+  errors:["Escurrirlas del todo: se secan y se vuelven más saladas."],
+  storage:"Lata cerrada: nevera (son semiconserva). Abierta: consumir en el día.",
+  plating:"Plato blanco pequeño y alargado; nada más."},
+{ id:"pan", day:"nb", course:"ent", name:"Pan de cristal con tomate",
+  short:"Crujiente, untado en el último momento con tomate de colgar, aceite y sal.",
+  serv:"3 personas (compartir)", prep:8, cook:3, rest:"—", diff:"Fácil", oven:"Opcional: grill 230 °C, 2–3 min",
+  img:"Pan_con_tomate_(4559621541).jpg",
+  tools:["Cuchillo de sierra","Tabla","Tostadora u horno con grill"],
+  items:[I("pan_cristal",2,"2 piezas de pan de cristal"), I("tomate_untar",3,"3 tomates de untar"), I("aove",null,"Aceite de oliva virgen extra (≈4 cucharadas)"), I("sal",null,"Sal")],
+  steps:[S("Cortar","Abrir cada pan de cristal en dos a lo largo y cortar en trozos de ≈8 cm (salen unas 12 piezas)."),
+         S("Tostar ligeramente (opcional)","Grill a 230 °C o tostadora 2–3 min, solo hasta que la miga esté seca y ligeramente dorada en los bordes. El pan de cristal ya es crujiente: se trata de darle firmeza."),
+         S("Untar","Partir los tomates por la mitad y frotar la cara cortada sobre la miga, presionando hasta dejar la pulpa y quedarse con la piel en la mano."),
+         S("Aliñar","Hilo de AOVE (≈1 cucharadita por pieza) y una pizca de sal. Servir en menos de 5 min.")],
+  tips:["Hacerlo en la mesa o justo antes de sentarse: es la clave del pan con tomate."],
+  errors:["Untarlo con antelación: el pan de cristal se empapa en minutos.","Usar tomate de ensalada: tiene poca pulpa y mucha agua."],
+  storage:"El pan de cristal se mantiene crujiente 24 h en su bolsa de papel. No refrigerar.",
+  plating:"Tabla de madera; los trozos en fila, con las anchoas y el jamón cerca."},
+{ id:"gambas", day:"nb", course:"ent", name:"Gambas al horno",
+  short:"Sobre cama de sal gruesa, con aceite de ajo y perejil y unas gotas de limón.",
+  serv:"3 personas (3 gambas por persona)", prep:10, cook:6, rest:"—", diff:"Fácil", oven:"220 °C, calor arriba y abajo, bandeja a media altura",
+  img:"Gambas_a_la_plancha-Mad.jpg",
+  tools:["Bandeja de horno","Mortero o picadora","Pincel de cocina"],
+  items:[I("gamba_gr",9,"9 gambas grandes crudas"), I("ajo",3,"3 dientes de ajo"), I("perejil",null,"Perejil fresco (1 cucharada picado)"), I("aove",null,"Aceite de oliva virgen extra (5 cucharadas)"), I("sal_gruesa",null,"Sal gruesa (≈500 g para la cama)"), I("limon",1,"1 limón")],
+  steps:[S("Precalentar","Horno a 220 °C, calor arriba y abajo, con la bandeja dentro (10–12 min). Si el cordero acaba de subir a 220 °C, aprovechar ese mismo calor."),
+         S("Aceite de ajo y perejil","Picar los ajos muy finos y el perejil; mezclar con 5 cucharadas de AOVE. Reservar."),
+         S("Preparar las gambas","Secarlas con papel. No pelarlas: la cáscara las protege y la cabeza aporta jugo."),
+         S("Cama de sal","Sacar la bandeja caliente, extender la sal gruesa en capa de 1 cm y colocar las gambas encima, sin tocarse. Pincelarlas con la mitad del aceite (solo el aceite, el ajo crudo se quema)."),
+         S("Hornear 5–7 min","6 min para calibre grande. Punto: cáscara rosa intenso, carne opaca en el corte bajo la cabeza, cabeza que empieza a separarse."),
+         S("Servir","Repartir el resto del aceite de ajo y perejil por encima y acompañar con cuartos de limón.")],
+  tips:["La cama de sal reparte el calor por abajo y sazona sin salar la carne.","Para comerlas: chupar la cabeza, ahí está el sabor."],
+  errors:["Pasarse de tiempo: la carne se vuelve harinosa. Mejor sacarlas un minuto antes.","Ponerlas mojadas: se cuecen al vapor en vez de asarse."],
+  storage:"Gambas frescas: nevera a 0–4 °C, cocinar en el día. Congeladas: descongelar en nevera 12 h.",
+  plating:"Directamente en una fuente caliente o sobre la misma sal; limón aparte.",
+  review:["Ajuste: el ajo y el perejil se añaden casi al final, no se hornean. A 220 °C el ajo crudo se quema en 5 min y amarga."]},
+{ id:"patatas", day:"nb", course:"ent", simple:true, name:"Patatas de bolsa",
+  short:"Patatas fritas de calidad, abiertas en el último momento.",
+  serv:"3 personas (compartir)", prep:1, cook:0, rest:"—", diff:"Sin elaboración",
+  img:"Patatas_fritas_de_bolsa.jpg",
+  items:[I("patatas_bolsa",150,"1 bolsa de 150 g")],
+  steps:[S("Servir","Abrir justo al sentarse y servir en un cuenco amplio, no muy lleno, para que no se rompan.")],
+  tips:["Mejor fritas en aceite de oliva o de girasol alto oleico; menos grasientas."],
+  errors:["Abrir la bolsa con antelación: pierden el crujiente con la humedad de la cocina."],
+  storage:"Bolsa cerrada, lejos del horno.",
+  plating:"Cuenco de cerámica o madera."},
+{ id:"almejas", day:"nb", course:"ent", name:"Almejas a la marinera",
+  short:"Salsa ligada de cebolla, ajo, vino blanco y pimentón, para mojar pan.",
+  serv:"3 personas (compartir)", prep:15, cook:10, rest:"1–2 h de purgado", diff:"Fácil",
+  img:"Almejas_a_la_marinera-2009.jpg",
+  tools:["Cazuela ancha baja (24–26 cm) con tapa","Bol grande para purgar","Espátula de madera"],
+  items:[I("almeja",300,"300 g de almejas"), I("cebolla",0.5,"½ cebolla"), I("ajo",2,"2 dientes de ajo"), I("vino",100,"100 ml de vino blanco"), I("harina",null,"Harina (1 cucharadita rasa, ≈5 g)"), I("perejil",null,"Perejil fresco (1 cucharada picado)"), I("pimenton",null,"Pimentón dulce (½ cucharadita)"), I("aove",null,"Aceite de oliva virgen extra (3 cucharadas)"), I("sal",null,"Sal (≈35 g por litro de agua para purgar)")],
+  steps:[S("Purgar","1–2 h antes: bol con 1 L de agua fría y 35 g de sal (como el agua de mar). Almejas dentro, en la nevera. Cambiar el agua a mitad. Sacarlas con la mano, sin volcar el bol, para dejar la arena en el fondo."),
+         S("Revisar","Desechar las que tengan la concha rota o estén abiertas y no se cierren al golpearlas."),
+         S("Sofrito","Cazuela a fuego medio-bajo con 3 cucharadas de AOVE. Cebolla picada muy fina 6–8 min, hasta transparente y blanda, sin dorar. Añadir el ajo picado 1 min."),
+         S("Harina y pimentón","Añadir la harina y remover 1 min para tostarla (desaparece el polvo blanco). Retirar del fuego, añadir el pimentón y remover 10 s: el pimentón se quema en segundos y amarga."),
+         S("Vino","Volver al fuego, verter el vino y remover hasta que la salsa espese ligeramente (1–2 min). Añadir 50 ml de agua o fumet si queda muy espesa."),
+         S("Almejas","Subir a fuego medio-alto, añadir las almejas, tapar y mover la cazuela en vaivén. En 3–4 min se abren. Ir retirando del fuego en cuanto la mayoría estén abiertas; desechar las que sigan cerradas."),
+         S("Ligar y servir","Perejil por encima, mover la cazuela en círculos 30 s para emulsionar la salsa con el agua de las almejas. Servir de inmediato.")],
+  tips:["No añadir sal a la salsa: las almejas sueltan agua de mar.","El movimiento de vaivén (no la cuchara) liga la salsa sin romper las conchas."],
+  errors:["Cocerlas de más: la almeja encoge y se vuelve gomosa.","Echar el pimentón con el fuego fuerte: amarga toda la salsa."],
+  storage:"Almejas vivas: nevera en un bol cubiertas con un paño húmedo, nunca en agua dulce ni en bolsa cerrada. Cocinar en 24 h.",
+  plating:"En la misma cazuela de barro, con pan de cristal al lado."},
+/* ---------------- NOCHEBUENA · PRINCIPALES ---------------- */
+{ id:"cordero", day:"nb", course:"pri", name:"Pierna de cordero lechal al horno con patatas",
+  short:"Asado lento y golpe final de calor: carne tierna, piel dorada y patatas con el jugo del cordero.",
+  serv:"2 personas", servNote:"Solo para 2 comensales", prep:20, cook:95, rest:"1 h de atemperado + 10 min de reposo", diff:"Media",
+  oven:"170 °C calor arriba y abajo (160 °C con ventilador) · final 210–220 °C",
+  img:"Cordero_asado.JPG",
+  tools:["Fuente de horno de 30×22 cm aprox.","Mortero","Cuchara para regar","Termómetro de sonda (recomendado)","Papel de aluminio"],
+  items:[I("cordero",1,"1 pierna de cordero lechal (800 g – 1 kg)"), I("patata",500,"500 g de patatas"), I("cebolla",1,"1 cebolla grande"), I("ajo",4,"4 dientes de ajo"), I("vino",150,"150 ml de vino blanco"), I("caldo_carne",200,"200 ml de caldo de carne (o del caldo tostado del día 23)"), I("romero",2,"2 ramitas de romero fresco"), I("tomillo",2,"2 ramitas de tomillo"), I("aove",null,"Aceite de oliva virgen extra (≈6 cucharadas)"), I("sal",null,"Sal (≈1,5 % del peso de la carne: 12–15 g)"), I("pimienta",null,"Pimienta negra")],
+  steps:[S("Atemperar","Sacar la pierna de la nevera 1 h antes. Secarla con papel de cocina."),
+         S("Precalentar","Horno a 170 °C calor arriba y abajo (160 °C si solo hay ventilador), rejilla en la parte media-baja."),
+         S("Base de patatas","Pelar las patatas y cortarlas en rodajas de 4–5 mm. Cebolla en juliana fina. Mezclar en la fuente con 3 cucharadas de AOVE, sal y pimienta, y extender en capa uniforme."),
+         S("Majado","Mortero: 4 ajos, una pizca de sal y las hojas de 1 ramita de romero. Majar y añadir 3 cucharadas de AOVE. Embadurnar toda la pierna y salpimentar."),
+         S("Al horno, piel abajo","Colocar la pierna sobre las patatas con la parte más abombada (la piel) hacia abajo. Añadir la otra ramita de romero y el tomillo. Verter el vino y 100 ml de caldo caliente por los lados, nunca por encima de la carne."),
+         S("Primera fase: 45 min","Hornear 45 min. A los 25 min, regar la carne con el jugo de la fuente."),
+         S("Dar la vuelta: 30–35 min","Girar la pierna (piel hacia arriba). Si la fuente está seca, añadir el resto del caldo caliente. Hornear 30–35 min regando cada 15 min. Para una pierna de 800 g, 25 min."),
+         S("Dorar","Subir a 210–220 °C, 10–12 min, sin regar. Punto: piel dorada y tirante; al pinchar cerca del hueso el jugo sale transparente; 70–75 °C en el centro con sonda; la carne cede al empujarla del hueso."),
+         S("Reposo","Sacar, tapar sin apretar con aluminio y dejar reposar 10 min. Si las patatas aún no están tiernas al pincharlas, devolver solo la fuente de patatas al horno durante el reposo.")],
+  tips:["Las patatas finas (4–5 mm) se hacen en el mismo tiempo que la carne y absorben el jugo; si las cortas más gruesas, quedan duras.","Si se prefiere más jugo para servir: desglasar la fuente con 2–3 cucharadas de agua caliente y raspar.","El caldo tostado casero del día 23 da un jugo más profundo que el comprado."],
+  errors:["Meterla fría de la nevera: se cuece por fuera antes de hacerse por dentro.","Verter el líquido por encima de la carne: lava los aromas y la piel no dora.","Cortarla sin reposar: el jugo acaba en la tabla."],
+  storage:"Cruda: nevera hasta el día 24. Sobras: nevera 3 días; recalentar tapada a 150 °C 15 min con un chorrito de caldo.",
+  plating:"Trinchar en la mesa o en lonchas gruesas siguiendo el hueso. Servir sobre las patatas con el jugo de la fuente por encima.",
+  review:["Ajuste: 100 ml de caldo al principio y el resto solo si la fuente se seca. Con 200 ml de golpe y 150 ml de vino, las patatas se cuecen en lugar de asarse.","Revisión de tiempos: para una pierna lechal de 1 kg, 85–92 min en total (45 + 30–35 + 10–12). A 180 °C o más durante todo el asado, la carne de lechal se reseca."]},
+{ id:"zarzuela", day:"nb", course:"pri", name:"Zarzuela de pescado y marisco",
+  short:"Sofrito, fumet y picada catalana; pescados y mariscos incorporados por orden de cocción.",
+  serv:"1 persona", servNote:"Solo para 1 comensal", prep:35, cook:35, rest:"2 min antes de servir", diff:"Media-alta",
+  img:"Zarzuela_de_pescado_y_marisco.jpg",
+  tools:["Cazuela de barro o baja de 20–22 cm","Mortero","Cazo para calentar el fumet","Mechero largo (si se flambea)"],
+  groups:[
+   {g:"Pescado y marisco", items:[I("rape",100,"100 g de rape"), I("merluza",100,"100 g de merluza"), I("calamar",1,"1 calamar pequeño"), I("langostino",2,"2 langostinos"), I("cigala",2,"2 cigalas"), I("almeja",60,"6 almejas (≈60 g)"), I("mejillon",4,"4 mejillones")]},
+   {g:"Sofrito y salsa", items:[I("cebolla",0.5,"½ cebolla"), I("ajo",1,"1 diente de ajo (sofrito)"), I("tomate_trit",100,"100 g de tomate triturado"), I("fumet",250,"250 ml de fumet de pescado y marisco"), I("brandy",25,"25 ml de brandy o coñac"), I("vino",50,"50 ml de vino blanco"), I("harina",null,"Harina (para enharinar el pescado)"), I("aove",null,"Aceite de oliva virgen extra (4 cucharadas)"), I("sal",null,"Sal"), I("pimienta",null,"Pimienta negra")]},
+   {g:"Picada", items:[I("almendra",6,"5 almendras tostadas (≈6 g)"), I("avellana",6,"5 avellanas tostadas (≈6 g)"), I("pan_rebanada",1,"1 rebanada pequeña de pan tostado"), I("ajo",1,"1 diente de ajo (picada)"), I("perejil",null,"Perejil fresco (1 cucharada)"), I("azafran",null,"Azafrán (6–8 hebras)")]}
+  ],
+  steps:[H("Preparación (se puede adelantar a la mañana del 24)"),
+         S("Purgar las almejas","Junto con las de la marinera: agua con 35 g de sal por litro, 1–2 h en la nevera."),
+         S("Limpiar los mejillones","Raspar la concha y arrancar la barba tirando hacia la punta. Desechar los rotos o abiertos que no cierren."),
+         S("Cortar","Rape en 2–3 dados grandes (≈4 cm) y merluza en 2 trozos. Calamar en anillas de 1 cm y las patas en dos. Guardar todo en nevera, tapado."),
+         S("Picada","Tostar la rebanada de pan (o freírla en 1 cucharada de AOVE hasta dorada). Tostar las hebras de azafrán 20 s en una sartén seca, sin quemarlas. En el mortero: ajo, almendras, avellanas, azafrán, pan troceado y perejil. Majar hasta pasta gruesa. Guardar tapada en nevera."),
+         H("Salsa (hasta 1 h antes de cenar)"),
+         S("Marcar el marisco","Cazuela a fuego medio-alto con 2 cucharadas de AOVE. Langostinos y cigalas 30 s por lado. Retirar a un plato; quedan crudos por dentro."),
+         S("Marcar el pescado","Salpimentar rape y merluza, pasarlos por harina y sacudir. En la misma cazuela, 1 min por cada lado hasta dorado claro. Retirar; quedan crudos por dentro."),
+         S("Sofrito","Bajar a fuego medio-bajo y añadir 2 cucharadas de AOVE. Cebolla picada fina 8–10 min hasta transparente y dorada clara. Ajo picado 1 min. Calamar 2 min."),
+         S("Tomate","Añadir el tomate triturado y cocinar 8–10 min, removiendo, hasta que oscurezca, pierda el agua y el aceite asome por los bordes."),
+         S("Brandy y vino","Apagar la campana. Fuera del fuego, añadir el brandy; volver al fuego y flambear con un mechero largo, o dejar reducir 1 min sin flambear. Añadir el vino y reducir 2 min."),
+         S("Fumet y picada","Añadir el fumet caliente y hervir 5 min. Diluir la picada con 2 cucharadas del caldo, incorporarla y cocer 5 min más. Punto: la salsa napa ligeramente la cuchara. Probar sal. Apagar y reservar."),
+         H("Final (8 min, al retirar los entrantes)"),
+         S("Mejillones","Llevar la salsa a hervor suave. Añadir los mejillones y tapar 1 min."),
+         S("Almejas y rape","Añadir almejas y rape. Tapar 2 min."),
+         S("Merluza","Añadir la merluza con la piel hacia arriba. Tapar 2 min; mover la cazuela en vaivén, sin cuchara."),
+         S("Marisco y reposo","Añadir langostinos y cigalas 1–2 min, hasta que estén opacos. Retirar del fuego, desechar los moluscos cerrados, espolvorear perejil y reposar 2 min tapada.")],
+  tips:["Orden de cocción: los mejillones tardan más en abrir; el rape aguanta más que la merluza; el marisco ya marcado solo necesita calentarse.","Si el fumet es de brik, darle más cuerpo hirviéndolo 5 min con las cáscaras de 1 langostino y las cabezas, y luego colarlo.","Tostar el azafrán (20 s) multiplica su aroma."],
+  errors:["Añadir todo a la vez: la merluza se deshace y el marisco se vuelve fibroso.","Remover con cuchara al final: se rompe el pescado. Mover la cazuela.","Sofrito con prisa: un tomate poco reducido da una salsa ácida y aguada."],
+  storage:"Pescado y marisco crudo: nevera a 0–4 °C y cocinar el mismo día de compra (24). La salsa base, hasta el paso de la picada, aguanta en nevera 24 h. No recalentar la zarzuela terminada.",
+  plating:"En la misma cazuela, colocando las cigalas encima. Pan tostado aparte para la salsa.",
+  review:["Ajuste: los 2 dientes de ajo se reparten así: 1 para el sofrito y 1 para la picada.","Ajuste: el pescado y el marisco se marcan antes y se retiran, y la salsa queda lista antes de la cena. Así, en el momento de servir solo hacen falta 8 min de cocción.","Revisión de cantidades: 250 ml de fumet dan la salsa justa para 1 persona tras reducir; si se prefiere más caldosa, añadir 50 ml más."]},
+/* ---------------- NOCHEBUENA · POSTRE ---------------- */
+{ id:"turron", day:"nb", course:"pos", name:"Crema semifría y melosa de turrón de Jijona",
+  short:"Crema inglesa de turrón, sin azúcar añadido, con un paso corto por el congelador.",
+  serv:"3 personas (3 copas)", prep:20, cook:10, rest:"≥6 h en nevera + 30 min en congelador", diff:"Media",
+  img:"Turrón.jpg", imgNote:"Foto del turrón de Jijona (ingrediente)",
+  tools:["Cazo de fondo grueso","Batidora de mano","Varillas","Espátula de silicona","Termómetro de cocina (muy recomendable)","Colador fino","3 copas o vasitos de ≈200 ml"],
+  groups:[
+   {g:"Crema", items:[I("turron",150,"150 g de turrón blando de Jijona"), I("nata_m",200,"200 ml de nata para montar 35 %"), I("leche",150,"150 ml de leche entera"), I("huevo",2,"2 yemas de huevo"), I("sal",null,"1 pizca de sal")]},
+   {g:"Para servir", items:[I("almendra",25,"25 g de almendras tostadas"), I("digestive",45,"3 galletas digestive (≈45 g)"), I("chocolate",15,"15 g de chocolate negro 85 %",{opt:true})]}
+  ],
+  steps:[S("Preparar","Cortar el turrón en dados de 1 cm. Separar las yemas en un bol amplio (las claras se pueden congelar). Preparar un bol con agua y hielo y otro bol encima para enfriar la crema."),
+         S("Calentar los lácteos","Nata, leche y la pizca de sal en el cazo a fuego medio hasta 70–75 °C: humea y aparecen burbujas pequeñas en los bordes. No debe hervir."),
+         S("Turrón","Fuera del fuego, añadir el turrón, dejar 2 min y triturar con la batidora 1 min hasta que quede liso. Quedarán puntitos de almendra; es normal."),
+         S("Atemperar las yemas","Batir las yemas. Verter sobre ellas ≈100 ml de la mezcla caliente en hilo fino, batiendo sin parar. Repetir con otros 100 ml."),
+         S("Cocinar a 82–84 °C","Devolver todo al cazo. Fuego medio-bajo, removiendo con la espátula en forma de 8 y rascando el fondo, 5–8 min. Sin termómetro: la crema napa la espátula y, al pasar un dedo, la línea queda limpia. No debe burbujear: a 85 °C las yemas cuajan."),
+         S("Colar y enfriar rápido","Pasarla por el colador fino al bol puesto sobre el hielo. Remover 10–15 min hasta que esté tibia. Cubrir con film en contacto para que no forme piel."),
+         S("Refrigerar ≥6 h","Nevera un mínimo de 6 h (puede ser hasta 48 h). Espesa al enfriarse."),
+         S("Toppings","Trocear las almendras, romper las galletas en trozos irregulares y sacar virutas del chocolate con un pelador. Guardarlo todo en un recipiente hermético, nunca en la nevera."),
+         S("Copas y congelador","45 min antes del postre, batir la crema 20 s con varillas para airearla, repartirla en las copas (≈170 g por copa) y meterlas 30 min en el congelador. Punto: bordes firmes y centro meloso."),
+         S("Servir","Galleta, almendra y virutas de chocolate por encima en el momento.")],
+  tips:["Sin azúcar añadido: el turrón ya endulza. Probar al enfriar; si estuviera demasiado intensa, se sirve con más galleta.","Si se pasa del congelador (más de 45 min), dejarla 10 min fuera antes de servir."],
+  errors:["Hervir la crema: grumos de huevo cocido. Si ocurre, triturar enseguida con la batidora y colar; se salva a medias.","Poner la galleta antes de congelar: se ablanda.","Volcar el líquido caliente de golpe sobre las yemas: se cortan."],
+  storage:"Crema cocida: nevera hasta 48 h, tapada. Por eso se puede hacer la mañana del 24 o incluso el 23. No congelar a largo plazo: cristaliza.",
+  plating:"Copa transparente: crema, una capa de galleta troceada, almendras y 3–4 virutas de chocolate. Cuchara de postre fría.",
+  review:["Revisión: la receta es coherente. 2 yemas para 350 ml de lácteos dan una crema inglesa ligera; el turrón aporta cuerpo y azúcar.","Ajuste de servicio: la galleta va encima y en el último momento para que se mantenga crujiente."]},
+/* ---------------- NAVIDAD · ENTRANTES ---------------- */
+{ id:"croquetas", day:"nav", course:"ent", name:"Croquetas de jamón ibérico",
+  short:"Compradas, fritas a la temperatura justa: crujientes por fuera y cremosas sin abrirse.",
+  serv:"3 personas (3 por persona)", prep:2, cook:5, rest:"—", diff:"Fácil",
+  oven:"Alternativas: freidora de aire 200 °C · horno 200 °C con ventilador",
+  img:"Croquetas_de_jamón_-_lacestabar.jpg",
+  tools:["Cazo pequeño y alto (o freidora)","Termómetro de fritura o un trozo de pan","Espumadera","Rejilla o papel absorbente"],
+  items:[I("croquetas",9,"9 croquetas de jamón ibérico"), I("aceite_freir",null,"Aceite para freír (≈600 ml para un cazo de 16 cm)",{opt:true})],
+  steps:[H("Freír (recomendado)"),
+         S("Aceite a 175–180 °C","Cazo pequeño con al menos 4 cm de aceite. Sin termómetro: un dado de pan debe dorarse en ≈40 s."),
+         S("Congeladas: directamente","No descongelarlas: si se ablandan, se abren. Si son refrigeradas, freírlas recién sacadas de la nevera."),
+         S("Tandas de 3","Freír de 3 en 3 para que el aceite no baje de 170 °C. Congeladas: 3–4 min; refrigeradas: 2–2,5 min. No moverlas los primeros 30 s; después girarlas con suavidad."),
+         S("Escurrir","Sacarlas cuando estén doradas y uniformes, escurrirlas en rejilla o papel y servirlas antes de 5 min."),
+         H("Alternativas sin fritura"),
+         S("Freidora de aire","200 °C, 8–10 min (congeladas 12 min), pincelándolas con aceite y girándolas a mitad."),
+         S("Horno","200 °C con ventilador, en bandeja con papel, pincelándolas con aceite, 12–15 min, girándolas a mitad. Quedan menos crujientes.")],
+  tips:["Mirar el envase: si indica freír congeladas, seguir esa indicación; los tiempos de arriba son orientativos.","Guardar el aceite colado para otra fritura."],
+  errors:["Aceite poco caliente: absorben grasa y revientan.","Freír demasiadas a la vez: baja la temperatura y se abren.","Descongelarlas antes: pierden la forma."],
+  storage:"Según el envase: refrigeradas, hasta la fecha; congeladas, en el congelador hasta el momento de freír.",
+  plating:"Plato llano con una servilleta de papel debajo, en fila."},
+{ id:"champis", day:"nav", course:"ent", name:"Champiñones rellenos de jamón y ajo",
+  short:"Asados al horno: el sombrero jugoso y el relleno de jamón dorado.",
+  serv:"3 personas (2 por persona)", prep:15, cook:20, rest:"—", diff:"Fácil",
+  oven:"200 °C calor arriba y abajo, bandeja a media altura",
+  img:null, imgNote:"Sin foto verificada de este plato",
+  tools:["Bandeja de horno con papel","Sartén","Cucharilla","Papel de cocina húmedo"],
+  items:[I("champinon",6,"6 champiñones grandes"), I("jamon_taco",75,"75 g de jamón serrano en taquitos"), I("ajo",2,"2 dientes de ajo"), I("perejil",null,"Perejil fresco (1 cucharada picado)"), I("aove",null,"Aceite de oliva virgen extra (≈3 cucharadas)")],
+  steps:[S("Precalentar","Horno a 200 °C, calor arriba y abajo."),
+         S("Limpiar","Frotar los champiñones con papel de cocina húmedo; no lavarlos bajo el grifo porque absorben agua. Quitar los pies y vaciar un poco el sombrero con una cucharilla. Picar muy finos los pies y lo vaciado."),
+         S("Pre-asado","Pincelar los sombreros con AOVE y hornearlos 8 min boca abajo (el hueco hacia la bandeja). Darles la vuelta y escurrir el agua que suelten. Así el relleno no queda aguado."),
+         S("Relleno","Sartén a fuego medio con 1 cucharada de AOVE. Ajo muy picado 1 min, sin dorar. Pies picados 4–5 min hasta que se evapore toda el agua y empiecen a dorarse. Jamón (picado un poco más fino) 1 min y perejil. No añadir sal: el jamón ya la aporta."),
+         S("Rellenar","Repartir el relleno formando una pequeña cúpula y añadir unas gotas de AOVE por encima."),
+         S("Hornear 10–12 min","A 200 °C. Si se rellenaron por la mañana y vienen de la nevera, 12–14 min. Punto: jamón tostado en los bordes, champiñón tierno al pincharlo y un poco de jugo en la base. Opcional: 1–2 min de grill al final.")],
+  tips:["Pueden quedar listos para hornear por la mañana (pasos 2–5) y guardarse en nevera tapados."],
+  errors:["Saltarse el pre-asado: el champiñón suelta agua y el relleno queda empapado.","Salar: el jamón ya basta."],
+  storage:"Rellenos sin hornear: nevera hasta 8 h. Horneados: consumir en el momento.",
+  plating:"Fuente pequeña caliente con un poco de perejil fresco picado por encima."},
+{ id:"volovanes", day:"nav", course:"ent", name:"Volovanes de gambas al ajillo y brandy",
+  short:"Relleno cremoso de gambas al ajillo, chalota, brandy y nata reducida. Sin bechamel.",
+  serv:"3 personas (2 por persona)", prep:15, cook:15, rest:"—", diff:"Media",
+  oven:"180 °C, 4–5 min solo para el hojaldre (o 200 °C si se comparte horno con los champiñones: 3–4 min)",
+  img:"Seafood_Vol-au-vent.jpg",
+  tools:["Sartén amplia","Espátula","Bandeja de horno","Cucharilla"],
+  items:[I("volovan",6,"6 volovanes de hojaldre"), I("gamba_pel",200,"200 g de gambas peladas"), I("ajo",2,"2 dientes de ajo"), I("chalota",1,"1 chalota"), I("nata_c",75,"75 ml de nata para cocinar"), I("brandy",25,"25 ml de brandy o coñac"), I("mantequilla",15,"15 g de mantequilla"), I("perejil",null,"Perejil fresco (1 cucharada)"), I("aove",null,"Aceite de oliva virgen extra (1 cucharada)"), I("sal",null,"Sal"), I("pimienta",null,"Pimienta negra")],
+  steps:[H("Base de la salsa (se puede hacer por la mañana)"),
+         S("Chalota","Sartén a fuego medio-bajo con 10 g de mantequilla. Chalota picada muy fina 3–4 min, hasta transparente y sin color."),
+         S("Brandy","Retirar del fuego, añadir el brandy, volver al fuego y dejar reducir hasta que casi desaparezca, unos 30–60 s. Si se flambea, apagar antes la campana."),
+         S("Reducir la nata","Añadir la nata y reducir a fuego medio 3–5 min, removiendo, hasta que quede a la mitad. Punto: al pasar la espátula se queda una raya en el fondo de la sartén durante 1–2 s. Si se hace por la mañana, pasar a un táper y guardar en la nevera."),
+         H("Último momento (10 min)"),
+         S("Gambas al ajillo","Secar bien las gambas. Reservar 6 enteras y cortar el resto en trozos de 1 cm. En otra sartén, a fuego medio con 1 cucharada de AOVE y 5 g de mantequilla, dorar el ajo laminado fino 1 min, sin que se oscurezca. Añadir las gambas, sal y pimienta, y saltear 1–1,5 min, solo hasta que se pongan rosadas."),
+         S("Unir","Añadir la base de nata y calentar 30 s, removiendo, para que recoja el jugo de las gambas. Añadir el perejil. Punto: las gambas quedan envueltas en una salsa espesa que no se escurre. Si estuviera líquida, sacar las gambas y reducir la salsa 30 s más."),
+         S("Calentar el hojaldre","Volovanes en el horno a 180 °C, 4–5 min (o 3–4 min a 200 °C con los champiñones). Si tienen tapa, quitarla y hundir el centro."),
+         S("Rellenar y servir","Rellenar justo antes de llevarlos a la mesa (≈1,5 cucharadas cada uno) y coronar con una gamba entera.")],
+  tips:["La textura cremosa se consigue solo reduciendo la nata; por eso no hace falta bechamel.","Las gambas van al final: si se recalientan con la salsa, se encogen y se ponen duras."],
+  errors:["Rellenar con antelación: el hojaldre se ablanda en 5–10 min.","Añadir harina o maicena para espesar: va contra el concepto del plato. Mejor reducir un poco más.","Ajo dorado oscuro: amarga."],
+  storage:"Base de nata y brandy: nevera hasta 24 h. Gambas crudas: nevera y cocinar en el día. Volovanes: en su caja, en lugar seco.",
+  plating:"Fuente plana; volovanes calientes en fila, con un poco de perejil picado por encima.",
+  review:["Ajuste de organización: por la mañana se prepara solo la base (chalota, brandy y nata reducida). Las gambas se saltean en el momento. Así no se recocinan y el relleno se puede hacer por adelantado, como pide la planificación.","Cantidad: 75 ml de nata reducida a la mitad dan la salsa justa para ligar 200 g de gambas. Es la proporción adecuada para que el relleno no humedezca el hojaldre."]},
+/* ---------------- NAVIDAD · PRINCIPAL ---------------- */
+{ id:"sopa", day:"nav", course:"pri", name:"Sopa de Navidad de galets con pelotillas y caldo tostado",
+  short:"Escudella con caldo más oscuro por el tostado previo de carcasas y huesos, pelotillas tiernas y galets al dente.",
+  serv:"3 personas", prep:60, cook:330, rest:"Enfriado del caldo y noche en la nevera", diff:"Media",
+  oven:"220 °C calor arriba y abajo (solo para tostar carcasas y huesos, día 23)",
+  img:"Escudella_catalana_plato_de_cuchara_con_carne,_verduras_y_pasta.jpg",
+  tools:["Olla de ≥6 L","Bandeja de horno grande","Espumadera","Colador fino o chino (y gasa, opcional)","Recipientes para la nevera","Bol con hielo o fregadero","Olla de 3–4 L para la sopa","Cucharón"],
+  groups:[
+   {g:"Caldo (día 23)", items:[I("carcasa",2,"2 carcasas de pollo"), I("gallina",1,"1 muslo de gallina"), I("rodilla",1,"1 hueso de rodilla de ternera"), I("cana",1,"1 hueso de caña de ternera"), I("hueso_jamon",1,"1 hueso pequeño de jamón"), I("morcillo",250,"250 g de morcillo de ternera"), I("panceta",100,"100 g de panceta fresca"), I("puerro",2,"2 puerros"), I("zanahoria",3,"3 zanahorias"), I("cebolla",1,"1 cebolla grande"), I("apio",2,"2 ramas de apio"), I("nabo",1,"1 nabo"), I("chirivia",1,"1 chirivía"), I("agua",4500,"Entre 4 y 4,5 L de agua"), I("aove",null,"Aceite de oliva virgen extra (2 cucharadas)"), I("sal",null,"Sal (solo el día 25)")]},
+   {g:"Pelotillas (día 25)", items:[I("pic_cerdo",200,"200 g de carne picada de cerdo"), I("pic_ternera",200,"200 g de carne picada de ternera"), I("huevo",1,"1 huevo"), I("ajo",1,"1 diente de ajo"), I("perejil",null,"Perejil fresco (1 cucharada picado)"), I("pan_rallado",30,"30 g de pan rallado"), I("leche",40,"40 ml de leche entera"), I("harina",null,"Harina (para rebozar ligeramente)"), I("sal",null,"Sal (≈5 g)"), I("pimienta",null,"Pimienta negra")]},
+   {g:"Sopa (día 25)", items:[I("galets",250,"250 g de galets grandes"), I(null,null,"2 L del caldo tostado (recomendado; mínimo 1,5 L)"), I(null,null,"18 pelotillas (≈28 g cada una)")]}
+  ],
+  steps:[H("Día 23 · Caldo tostado"),
+         S("Precalentar 220 °C","Horno a 220 °C. Partir las carcasas en 2 y colocarlas con los huesos de ternera en la bandeja, en una sola capa. Rociar con 2 cucharadas de AOVE."),
+         S("Tostar 20–25 min","Hornear y girar las piezas a mitad de tiempo."),
+         S("Añadir verduras: 20 min más","Añadir la cebolla en cuartos (con la piel, que da color), las zanahorias en trozos grandes y los puerros en trozos de 5 cm. Hornear 20 min más (40–45 min en total). Punto: huesos y carcasas de color marrón dorado intenso, verduras con bordes tostados. Nada debe quedar negro: lo quemado amarga el caldo."),
+         S("Desglasar","Pasar todo a la olla. Retirar con papel el exceso de grasa de la bandeja, verter 250 ml de agua caliente y rascar con una espátula de madera los jugos pegados. Añadir ese líquido a la olla."),
+         S("Carnes y agua fría","Añadir el muslo de gallina, el morcillo, la panceta y el hueso de jamón lavado. Cubrir con 4 L de agua fría."),
+         S("Espumar","Llevar a ebullición a fuego medio (30–40 min). Durante los primeros 20 min de hervor, retirar la espuma gris con la espumadera."),
+         S("Cocción suave 4–5 h","Bajar al mínimo: solo debe subir una burbuja de vez en cuando. Olla semitapada. Si el nivel baja de 3,5 L, añadir agua caliente."),
+         S("A las 2 h: resto de verduras","Añadir el apio, el nabo y la chirivía pelados y en trozos grandes. Así aportan dulzor sin deshacerse ni enturbiar el caldo."),
+         S("Colar","A las 4–5 h, colar con el colador fino (y la gasa, si se usa). Reservar el morcillo y la gallina para comerlos aparte o hacer canelones. Debe salir ≈3 L."),
+         S("Enfriar rápido","Poner el recipiente en un fregadero con agua y hielo y remover cada 10 min. Debe bajar de 60 °C a menos de 20 °C en 2 h como máximo. Repartir en recipientes y guardar en la nevera (≤4 °C). Aguanta 3–4 días."),
+         H("Día 25 · Pelotillas (mañana)"),
+         S("Panade","Mezclar el pan rallado con la leche y dejar 5 min hasta que se forme una pasta."),
+         S("Mezclar","En un bol: las dos carnes, el huevo batido, el ajo muy picado o rallado, el perejil, la pasta de pan, 5 g de sal y pimienta. Amasar con la mano 1–2 min, solo hasta integrar. Amasar de más las endurece."),
+         S("Reposar 30 min","En la nevera, tapada: la masa se afirma y se forma mejor."),
+         S("Formar 18 pelotillas","Con las manos húmedas, bolitas de ≈28 g (tamaño de una nuez). Pasarlas por harina y sacudirlas. Guardar en la nevera en una bandeja hasta cocinarlas."),
+         H("Día 25 · Desgrasar y calentar"),
+         S("Desgrasar","Retirar con una cuchara la capa de grasa blanca solidificada en la superficie. Medir 2 L de caldo."),
+         S("Calentar y ajustar sal","Llevar el caldo a ebullición suave en la olla de la sopa. Probar y salar: el hueso de jamón ya aporta sal, así que añadir poco a poco (orientativo: 4–8 g por litro)."),
+         H("Día 25 · Sopa"),
+         S("Pelotillas: 12–15 min","Con el caldo en hervor suave, añadir las pelotillas de una en una. Cocer 12–15 min sin remover bruscamente. Punto: partir una; no debe quedar rosada por dentro (71 °C). Después, fuego mínimo."),
+         S("Galets: 12–15 min","Subir a hervor medio y añadir los galets. Remover a los 2 min para que no se peguen al fondo. Mirar el tiempo del paquete y restar 2 min (los grandes suelen tardar 14–16). Probar al minuto 11. Punto: al dente, con una ligera resistencia en el centro."),
+         S("Servir de inmediato","Apagar el fuego 2 min antes de que lleguen a su punto: siguen cociéndose en el plato. Servir enseguida en platos hondos calientes: 6 pelotillas por persona y caldo abundante.")],
+  tips:["El caldo frío del día 23 se desgrasa fácilmente porque la grasa sube y se solidifica.","Si se hace con antelación, el caldo sin sal deja controlar el punto de sal el día 25.","La carne del caldo (morcillo y gallina) se puede servir aparte con un poco de sal en escamas o guardar para canelones el día 26."],
+  errors:["Hervir el caldo a borbotones: queda turbio y graso.","Salar el caldo el día 23: el hueso de jamón ya concentra sal y el caldo se reduce.","Dejar los galets en el caldo caliente: en 10 min absorben el doble de su peso y la sopa se convierte en guiso.","Tostar en exceso: un caldo amargo no tiene arreglo."],
+  storage:"Caldo: 3–4 días en nevera (≤4 °C) o 3 meses congelado. Pelotillas crudas: nevera, consumir el mismo día. Si sobra sopa, guardar los galets aparte del caldo.",
+  plating:"Plato hondo blanco y caliente: primero 6 pelotillas y galets, y después el caldo por encima con el cucharón. Una pizca de perejil picado, opcional.",
+  review:["Ajuste: usar 2 L de caldo, no 1,5 L. 250 g de galets absorben ≈500 ml al cocer. Con 1,5 L, la sopa queda espesa y con poco caldo.","Ajuste: el apio, el nabo y la chirivía entran a las 2 h, no al principio. Con 4–5 h de cocción se deshacen y enturbian el caldo.","Ajuste: el caldo no lleva sal el día 23; se sala el 25. Así no se pasa de sal al reducir y con el hueso de jamón.","Pelotillas: con 400 g de carne más el resto de ingredientes salen ≈520 g de masa, así que 18 unidades de ≈28 g. Es el tamaño pequeño que se busca.","Galets: 250 g para 3 es una ración generosa (≈85 g por persona). Se mantiene como se pidió."]},
+/* ---------------- NAVIDAD · POSTRE ---------------- */
+{ id:"mousse", day:"nav", course:"pos", name:"Mousse de limón con base crujiente",
+  short:"Aireada, fresca y ligeramente ácida sobre una base de galleta y mantequilla.",
+  serv:"3 personas (3 copas)", prep:25, cook:0, rest:"≥6 h en nevera", diff:"Fácil",
+  img:"Lemon_mousse-Sri_Lanka.jpg",
+  tools:["Rallador fino (tipo Microplane)","Exprimidor","Varillas eléctricas","2 boles (uno frío para la nata)","Espátula de silicona","Bolsa y rodillo para las galletas","3 copas de ≈200 ml"],
+  groups:[
+   {g:"Base", items:[I("digestive",60,"60 g de galletas digestive (4 galletas)"), I("mantequilla",20,"20 g de mantequilla")]},
+   {g:"Mousse", items:[I("limon",2,"2 limones (ralladura + 50–60 ml de zumo)"), I("nata_m",200,"200 ml de nata para montar 35 %"), I("condensada",100,"100 g de leche condensada"), I("yogur",125,"125 g de yogur griego sin azúcar")]},
+   {g:"Decoración", items:[I("frambuesa",6,"6 frambuesas frescas",{opt:true})]}
+  ],
+  steps:[S("Enfriar","Meter la nata y el bol de montarla en la nevera (o 10 min en el congelador). La nata a ≤5 °C monta mejor."),
+         S("Limones","Lavar y secar los limones. Rallar solo la piel amarilla de los dos; reservar 1 cucharadita para decorar. Exprimir y medir 50–60 ml de zumo."),
+         S("Base","Triturar las galletas en una bolsa con el rodillo hasta dejarlas como arena. Derretir la mantequilla (20 s en el microondas) y mezclar hasta que parezca arena húmeda. Repartir 25 g por copa y apretar con el fondo de un vaso. Nevera 15 min."),
+         S("Mezcla de limón","Batir el yogur con la leche condensada y la ralladura. Añadir el zumo poco a poco, batiendo: la mezcla espesa al contacto del ácido con la condensada."),
+         S("Montar la nata","Batir la nata fría a velocidad media-alta 2–4 min hasta picos semifirmes: al levantar las varillas, el pico se sostiene y se dobla un poco en la punta. Parar ahí; si se sigue, se corta."),
+         S("Incorporar","Mezclar ⅓ de la nata con la crema de limón para aligerarla. Añadir el resto con movimientos envolventes de abajo arriba, girando el bol, hasta que no queden vetas blancas. No batir."),
+         S("Repartir","≈150 g por copa sobre la base, con una manga o una cuchara. Alisar y cubrir con film sin tocar la superficie."),
+         S("Refrigerar ≥6 h","Nevera un mínimo de 6 h; mejor de un día para otro."),
+         S("Decorar al servir","Ralladura de limón reservada y 2 frambuesas por copa.")],
+  tips:["Probar la mezcla de limón antes de añadir la nata: si se quiere más acidez, se puede llegar a 70 ml de zumo.","Hecha el día 24 queda incluso mejor porque la mousse se asienta."],
+  errors:["Nata templada o batida de más: la mousse queda densa o granulosa.","Mezclar la nata batiendo: se pierde el aire.","Rallar la parte blanca de la piel: amarga."],
+  storage:"Nevera hasta 48 h, tapada. La base pierde algo de crujiente a partir de las 36 h. No congelar.",
+  plating:"Copa transparente para que se vean las capas, cuchara larga.",
+  review:["Revisión: 100 g de condensada para 450 g de mezcla dan un dulzor moderado, coherente con «no excesivamente dulce». Sin cambios.","Base: 60 g de galleta + 20 g de mantequilla = 80 g; salen ≈25 g por copa, capa de ≈1 cm."]}
+];
+
+/* Tareas de planificación.
+   rel: "fixed" (hora fija, día 23) · "nb" (respecto a la cena del 24) · "nav" (respecto a la comida del 25)
+   off: minutos respecto a la referencia (negativo = antes) */
+const BLOCKS = [
+  {id:"d23", n:"23 de diciembre", sub:"Caldo y compras"},
+  {id:"d24m", n:"24 de diciembre · Mañana", sub:"Postres y preparaciones"},
+  {id:"d24t", n:"24 de diciembre · Antes de cenar", sub:"Horno, entrantes y principales"},
+  {id:"d25m", n:"25 de diciembre · Mañana", sub:"Preparaciones de la comida"},
+  {id:"d25t", n:"25 de diciembre · Antes de comer", sub:"Últimos pasos"}
+];
+const TASKS = [
+  /* 23 */
+  {id:"t01",b:"d23",rel:"fixed",at:"09:30",dur:20,t:"Comprar carnes y huesos del caldo, y encargar el pescado y el marisco",d:"Encargar el pescado, el marisco y el cordero para recogerlos el 24 a primera hora (o comprar el cordero hoy y guardarlo en la nevera).",r:null},
+  {id:"t02",b:"d23",rel:"fixed",at:"10:00",dur:15,t:"Precalentar el horno a 220 °C y preparar la bandeja de carcasas y huesos",d:"Carcasas partidas en 2 y huesos de ternera en una sola capa, con 2 cucharadas de AOVE.",r:"sopa",oven:"220 °C"},
+  {id:"t03",b:"d23",rel:"fixed",at:"10:15",dur:45,t:"Tostar carcasas y huesos (40–45 min)",d:"Girar a los 20–25 min y añadir cebolla, zanahorias y puerros para los últimos 20 min.",r:"sopa",oven:"220 °C"},
+  {id:"t04",b:"d23",rel:"fixed",at:"11:00",dur:40,t:"Desglasar la bandeja, montar la olla y espumar",d:"250 ml de agua caliente en la bandeja y rascar. Añadir a la olla las carnes y 4 L de agua fría. Llevar a hervor y espumar 20 min.",r:"sopa"},
+  {id:"t05",b:"d23",rel:"fixed",at:"11:40",dur:270,t:"Cocción muy suave (4–5 h)",d:"Solo alguna burbuja aislada. Olla semitapada. Mantener el nivel por encima de 3,5 L.",r:"sopa"},
+  {id:"t06",b:"d23",rel:"fixed",at:"13:40",dur:5,t:"Añadir apio, nabo y chirivía",d:"A las 2 h de cocción.",r:"sopa"},
+  {id:"t07",b:"d23",rel:"fixed",at:"16:15",dur:20,t:"Colar el caldo",d:"Colador fino. Reservar el morcillo y la gallina. Deben salir ≈3 L.",r:"sopa"},
+  {id:"t08",b:"d23",rel:"fixed",at:"16:35",dur:90,t:"Enfriar rápido en baño de hielo y guardar en la nevera",d:"Por debajo de 20 °C en ≤2 h. Recipientes tapados a ≤4 °C. No salar.",r:"sopa"},
+  {id:"t09",b:"d23",rel:"fixed",at:"18:30",dur:10,t:"Tostar almendras y avellanas (si se compraron crudas) y guardarlas en un tarro",d:"Sartén seca a fuego medio, 4–5 min, moviendo. Para la picada y la crema de turrón.",r:"zarzuela"},
+  /* 24 mañana */
+  {id:"t10",b:"d24m",rel:"nb",off:-660,dur:30,t:"Recoger el pescado, el marisco y el cordero, y guardarlos en la nevera",d:"Parte más fría de la nevera (0–4 °C). Almejas y mejillones en un bol tapados con un paño húmedo, nunca en agua dulce.",r:null},
+  {id:"t11",b:"d24m",rel:"nb",off:-630,dur:45,t:"Crema de turrón: cocinar, enfriar y meter en la nevera",d:"Debe enfriar como mínimo 6 h antes del postre.",r:"turron"},
+  {id:"t12",b:"d24m",rel:"nb",off:-570,dur:35,t:"Mousse de limón para el día 25",d:"Base, mousse y copas a la nevera. Así tiene más de 24 h de frío.",r:"mousse"},
+  {id:"t13",b:"d24m",rel:"nb",off:-530,dur:20,t:"Zarzuela: picada y cortes",d:"Picada en el mortero y en un tarro en la nevera. Rape, merluza y calamar cortados y tapados. Limpiar los mejillones.",r:"zarzuela"},
+  {id:"t14",b:"d24m",rel:"nb",off:-505,dur:10,t:"Toppings del postre en un recipiente hermético",d:"Galleta troceada, almendras picadas y virutas de chocolate. Fuera de la nevera.",r:"turron"},
+  {id:"t15",b:"d24m",rel:"nb",off:-495,dur:5,t:"Pasar las gambas peladas del congelador a la nevera (para los volovanes del 25)",d:"Descongelación lenta en un recipiente con rejilla o papel.",r:"volovanes"},
+  /* 24 antes de cenar */
+  {id:"t16",b:"d24t",rel:"nb",off:-180,dur:5,t:"Poner a purgar las almejas (marinera y zarzuela)",d:"1 L de agua fría con 35 g de sal, en la nevera. Cambiar el agua a la hora.",r:"almejas"},
+  {id:"t17",b:"d24t",rel:"nb",off:-150,dur:5,t:"Sacar el cordero de la nevera para que se atempere",d:"Tapado, en un sitio fresco de la cocina.",r:"cordero"},
+  {id:"t18",b:"d24t",rel:"nb",off:-110,dur:15,t:"Horno a 170 °C, base de patatas y majado",d:"Patatas en rodajas de 4–5 mm y cebolla en juliana. Untar la pierna con el majado.",r:"cordero",oven:"170 °C"},
+  {id:"t19",b:"d24t",rel:"nb",off:-95,dur:45,t:"Cordero al horno con la piel hacia abajo (45 min)",d:"Vino y 100 ml de caldo por los lados. Regar a los 25 min.",r:"cordero",oven:"170 °C"},
+  {id:"t20",b:"d24t",rel:"nb",off:-93,dur:45,t:"Zarzuela: marcar el marisco y el pescado, sofrito, brandy, fumet y picada",d:"Dejar la salsa terminada y fuera del fuego, con el pescado y el marisco marcados en un plato y tapados en la nevera.",r:"zarzuela"},
+  {id:"t21",b:"d24t",rel:"nb",off:-50,dur:33,t:"Dar la vuelta al cordero (≈33 min más)",d:"Piel hacia arriba. Regar cada 15 min y añadir el resto del caldo si hace falta.",r:"cordero",oven:"170 °C"},
+  {id:"t22",b:"d24t",rel:"nb",off:-45,dur:12,t:"Preparar los entrantes fríos",d:"Sacar el jamón y las anchoas de la nevera para que se atemperen. Cortar el foie y devolverlo a la nevera. Preparar platos y el cuenco de las patatas.",r:"jamon"},
+  {id:"t23",b:"d24t",rel:"nb",off:-30,dur:8,t:"Gambas: aceite de ajo y perejil, y bandeja con sal gruesa preparada",d:"Gambas secas sobre la sal, sin hornear todavía.",r:"gambas"},
+  {id:"t24",b:"d24t",rel:"nb",off:-17,dur:12,t:"Subir el horno a 220 °C para dorar el cordero (10–12 min)",d:"Sin regar. Comprobar el punto: 70–75 °C con sonda.",r:"cordero",oven:"220 °C"},
+  {id:"t25",b:"d24t",rel:"nb",off:-16,dur:12,t:"Almejas a la marinera",d:"Sofrito, harina, pimentón, vino y almejas tapadas 3–4 min.",r:"almejas"},
+  {id:"t26",b:"d24t",rel:"nb",off:-6,dur:6,t:"Sacar el cordero (tapado con aluminio) y meter las gambas a 220 °C (6 min)",d:"Mismo horno, misma temperatura: no hay que esperar a que suba.",r:"gambas",oven:"220 °C"},
+  {id:"t27",b:"d24t",rel:"nb",off:-3,dur:3,t:"Untar el pan con tomate y servir los entrantes",d:"Emplatar el jamón y las anchoas. Gambas con su aceite, almejas en la cazuela, pan con tomate, foie montado en las tostadas y patatas.",r:"pan"},
+  {id:"t28",b:"d24t",rel:"nb",off:30,dur:10,t:"Recalentar el cordero 8 min a 200 °C y terminar la zarzuela (8 min)",d:"Al retirar los entrantes. Zarzuela: mejillones → almejas y rape → merluza → marisco.",r:"zarzuela",oven:"200 °C"},
+  {id:"t29",b:"d24t",rel:"nb",off:40,dur:5,t:"Servir los principales",d:"Cordero trinchado sobre las patatas (2 personas) y zarzuela en su cazuela (1 persona).",r:"cordero"},
+  {id:"t30",b:"d24t",rel:"nb",off:75,dur:10,t:"Repartir la crema de turrón en copas y meterlas en el congelador (30 min)",d:"Batirla 20 s antes de repartirla.",r:"turron"},
+  {id:"t31",b:"d24t",rel:"nb",off:105,dur:5,t:"Servir el postre",d:"Galleta, almendra y chocolate por encima en el momento.",r:"turron"},
+  /* 25 mañana */
+  {id:"t32",b:"d25m",rel:"nav",off:-270,dur:45,t:"Pelotillas: mezclar, reposar 30 min, formar 18 y pasarlas por harina",d:"En una bandeja dentro de la nevera hasta cocinarlas.",r:"sopa"},
+  {id:"t33",b:"d25m",rel:"nav",off:-225,dur:40,t:"Champiñones: limpiar, pre-asar 8 min, rellenar y guardar en la nevera",d:"Horno a 200 °C solo para el pre-asado.",r:"champis",oven:"200 °C"},
+  {id:"t34",b:"d25m",rel:"nav",off:-180,dur:15,t:"Base del relleno de los volovanes (chalota, brandy y nata reducida)",d:"A un táper en la nevera. Las gambas se saltean al final.",r:"volovanes"},
+  {id:"t35",b:"d25m",rel:"nav",off:-150,dur:10,t:"Desgrasar el caldo y medir 2 L",d:"Retirar la capa de grasa blanca con una cuchara.",r:"sopa"},
+  /* 25 antes de comer */
+  {id:"t36",b:"d25t",rel:"nav",off:-60,dur:25,t:"Calentar los 2 L de caldo y ajustar la sal",d:"Fuego medio hasta hervor suave.",r:"sopa"},
+  {id:"t37",b:"d25t",rel:"nav",off:-35,dur:10,t:"Precalentar el horno a 200 °C y calentar el aceite para las croquetas",d:"Aceite a 175–180 °C justo antes de freír.",r:"croquetas",oven:"200 °C"},
+  {id:"t38",b:"d25t",rel:"nav",off:-30,dur:15,t:"Pelotillas al caldo (12–15 min); después, fuego mínimo",d:"Partir una para comprobar que no queda rosada.",r:"sopa"},
+  {id:"t39",b:"d25t",rel:"nav",off:-26,dur:14,t:"Champiñones al horno (12–14 min)",d:"Vienen fríos de la nevera.",r:"champis",oven:"200 °C"},
+  {id:"t40",b:"d25t",rel:"nav",off:-15,dur:10,t:"Freír las croquetas en tandas de 3",d:"Congeladas 3–4 min · refrigeradas 2–2,5 min.",r:"croquetas"},
+  {id:"t41",b:"d25t",rel:"nav",off:-10,dur:8,t:"Volovanes al horno (3–4 min) y saltear las gambas al ajillo",d:"Unir las gambas con la base de nata justo antes de rellenar.",r:"volovanes",oven:"200 °C"},
+  {id:"t42",b:"d25t",rel:"nav",off:-2,dur:2,t:"Rellenar los volovanes y servir los entrantes",d:"Croquetas, champiñones y volovanes, todo recién hecho.",r:"volovanes"},
+  {id:"t43",b:"d25t",rel:"nav",off:0,dur:15,t:"Galets al caldo con hervor medio (temporizador de 12–15 min)",d:"Se cuecen solos mientras se toman los entrantes. Remover a los 2 min.",r:"sopa"},
+  {id:"t44",b:"d25t",rel:"nav",off:15,dur:5,t:"Apagar el fuego 2 min antes del punto y servir la sopa",d:"Platos hondos calientes, 6 pelotillas por persona.",r:"sopa"},
+  {id:"t45",b:"d25t",rel:"nav",off:70,dur:5,t:"Decorar la mousse y servir",d:"Ralladura de limón y 2 frambuesas por copa.",r:"mousse"}
+];
+
+/* =========================================================
+   2. PERSISTENCIA — localStorage con respaldo en memoria
+      (necesario en iframes de Google Sites)
+   ========================================================= */
+const KEY = "navidad2026.v1";
+const DEFAULT_STATE = () => ({shop:{}, manual:[], steps:{}, tasks:{}, times:{nb:"21:30", nav:"14:30"}, ui:{day:"all", cat:"all", pending:false}});
+let STORAGE_OK = true;
+const store = (() => {
+  let mem = null;
+  try { const k = "__t"; window.localStorage.setItem(k, "1"); window.localStorage.removeItem(k); }
+  catch (e) { STORAGE_OK = false; }
+  return {
+    load(){ if (!STORAGE_OK) return mem; try { const v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch(e){ return mem; } },
+    save(s){ mem = s; if (!STORAGE_OK) return; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){ STORAGE_OK = false; } }
+  };
+})();
+let state = Object.assign(DEFAULT_STATE(), store.load() || {});
+state.ui = Object.assign(DEFAULT_STATE().ui, state.ui || {});
+state.times = Object.assign(DEFAULT_STATE().times, state.times || {});
+const save = () => store.save(state);
+
+/* =========================================================
+   3. LÓGICA
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const recipe = id => RECIPES.find(r => r.id === id);
+const itemsOf = r => r.groups ? r.groups.flatMap(g => g.items) : (r.items || []);
+const stepsOf = r => (r.steps || []).filter(s => !s.h);
+const DAYN = {nb:"Nochebuena", nav:"Navidad"};
+const COURSEN = {ent:"Entrantes", pri:"Platos principales", pos:"Postre"};
+const nfmt = n => (Math.round(n*100)/100).toLocaleString("es-ES");
+
+function fmtQty(q, ing){
+  if (q == null) return "Al gusto";
+  if (ing.u === "g") return q >= 1000 ? nfmt(q/1000) + " kg" : nfmt(q) + " g";
+  if (ing.u === "ml") return q >= 1000 ? nfmt(q/1000) + " L" : nfmt(q) + " ml";
+  const un = ing.un || ["ud","ud"];
+  return nfmt(q) + " " + (q === 1 || (q < 1) ? un[0] : un[1]);
+}
+function buyAuto(ing, total){
+  if (ing.buy) return ing.buy;
+  if (ing.cs) return "1 envase";
+  if (ing.pack){ const n = Math.ceil(total / ing.pack.s - 1e-9); return n + " × " + ing.pack.l; }
+  if (ing.u === "g"){ const r = ing.round || 50; return Math.ceil(total / r - 1e-9) * r + " g"; }
+  if (ing.u === "ml"){ return Math.ceil(total / 100 - 1e-9) * 100 + " ml"; }
+  return fmtQty(Math.ceil(total - 1e-9), ing);
+}
+
+/* Agregación de la lista de la compra a partir de las recetas (fuente única) */
+function aggregate(day){
+  const acc = {};
+  RECIPES.forEach(r => {
+    if (day !== "all" && r.day !== day) return;
+    itemsOf(r).forEach(it => {
+      if (!it.i) return;
+      const ing = ING[it.i]; if (!ing) { console.warn("Ingrediente desconocido", it.i); return; }
+      const a = acc[it.i] || (acc[it.i] = {id:it.i, ing, q:0, hasQ:false, uses:[], days:new Set(), allOpt:true});
+      if (typeof it.q === "number" && !ing.cs){ a.q += it.q; a.hasQ = true; }
+      a.uses.push({r, t:it.t, opt:!!it.opt});
+      a.days.add(r.day);
+      if (!it.opt) a.allOpt = false;
+    });
+  });
+  return Object.values(acc).map(a => Object.assign(a, {
+    need: a.hasQ ? fmtQty(a.q, a.ing) : "Al gusto",
+    buy: buyAuto(a.ing, a.q)
+  }));
+}
+
+function shopState(id){ return state.shop[id] || (state.shop[id] = {}); }
+
+function hm2min(s){ const [h,m] = s.split(":").map(Number); return h*60 + m; }
+function min2hm(m){ m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); }
+function taskTime(t){
+  if (t.rel === "fixed") return hm2min(t.at);
+  return hm2min(state.times[t.rel]) + t.off;
+}
+
+function stepsProgress(r){
+  const n = stepsOf(r).length; if (!n) return 0;
+  const done = Object.values(state.steps[r.id] || {}).filter(Boolean).length;
+  return Math.round(done / n * 100);
+}
+function shopProgress(){
+  const list = aggregate("all");
+  const total = list.length + state.manual.length;
+  let done = 0;
+  list.forEach(a => { const s = state.shop[a.id] || {}; if (s.b || s.h || (a.ing.home && s.h !== false)) done++; });
+  state.manual.forEach(m => { if (m.b) done++; });
+  return {total, done, pct: total ? Math.round(done/total*100) : 0};
+}
+function isHome(a){ const s = state.shop[a.id] || {}; return s.h === true || (a.ing.home && s.h !== false); }
+
+/* =========================================================
+   4. VISTAS
+   ========================================================= */
+const ICONS = {
+  home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+  star:'<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg>',
+  tree:'<svg viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg>',
+  cart:'<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+  print:'<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  reset:'<svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.3-5.7L20 9"/></svg>'
+};
+const ROUTES = [
+  {id:"inicio", n:"Inicio", i:"home"},
+  {id:"nochebuena", n:"Nochebuena", i:"star"},
+  {id:"navidad", n:"Navidad", i:"tree"},
+  {id:"compra", n:"Compra", i:"cart"},
+  {id:"plan", n:"Plan", i:"clock"}
+];
+
+function renderNav(cur){
+  $("#topnav").innerHTML = ROUTES.map(r => `<a href="#${r.id}" ${r.id===cur?'aria-current="page"':''}>${r.n}</a>`).join("");
+  $("#bottomnav").innerHTML = ROUTES.map(r => `<li><a href="#${r.id}" ${r.id===cur?'aria-current="page"':''}>${ICONS[r.i]}<span>${r.n}</span></a></li>`).join("");
+}
+
+function photoHTML(r, cls){
+  const mono = r.name.trim().charAt(0);
+  const img = r.img ? `<img src="${COMMONS(r.img)}" alt="${esc(r.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('failed')">` : "";
+  const credit = r.img ? `<a class="credit" href="${COMMONS_PAGE(r.img)}" target="_blank" rel="noopener" title="${esc(r.imgNote || 'Ver autoría y licencia')}">${r.imgNote ? esc(r.imgNote)+' · ' : ''}Wikimedia Commons</a>` : "";
+  return `<div class="photo ${cls||''} ${r.img?'':'failed'}">${img}<div class="ph" aria-hidden="true"><b>${esc(mono)}</b><span>${esc(r.name)}</span></div>${credit}</div>`;
+}
+const totalMin = r => (r.prep||0) + (r.cook||0);
+const fmtMin = m => { if (!m) return "—"; if (m < 60) return m + " min"; const h = Math.floor(m/60), mm = m%60; return h + " h" + (mm ? " " + mm + " min" : ""); };
+
+function renderHome(){
+  const sp = shopProgress();
+  const done = TASKS.filter(t => state.tasks[t.id]).length;
+  const rxDone = RECIPES.filter(r => !r.simple && stepsProgress(r) === 100).length;
+  const rxTotal = RECIPES.filter(r => !r.simple).length;
+  const sum = day => ["ent","pri","pos"].map(c => {
+    const list = RECIPES.filter(r => r.day === day && r.course === c);
+    return `<h4>${COURSEN[c]}</h4><ul>${list.map(r => `<li><a href="#receta/${r.id}" style="color:inherit;text-decoration:none">${esc(r.name)}</a>${r.servNote?`<small>${esc(r.serv)}</small>`:''}</li>`).join("")}</ul>`;
+  }).join("");
+  $("#v-inicio").innerHTML = `
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Recetario de la casa</div>
+      <h1 id="h-inicio">Nuestra Navidad 2026</h1>
+      <p>Nochebuena · 24 de diciembre &nbsp;—&nbsp; Navidad · 25 de diciembre</p>
+      <svg class="ornament" viewBox="0 0 120 18" aria-hidden="true"><path d="M0 9h48M72 9h48" stroke="#b08d4a" stroke-width="1"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#b08d4a"/></svg>
+      <div class="guests">3 comensales en cada celebración</div>
+    </div>
+  </div>
+  <div class="wrap section">
+    ${STORAGE_OK ? "" : `<div class="notice warn" style="margin-bottom:16px"><b>El progreso no se puede guardar en este navegador o página insertada.</b> Funciona mientras no se recargue. Usa «Exportar progreso» al final de esta página, o abre la app en una pestaña propia.</div>`}
+    <div class="grid-4">
+      <a class="card tile" href="#nochebuena">${ICONS.star}<b>Nochebuena</b><span class="muted small">7 entrantes, 2 principales y postre</span></a>
+      <a class="card tile" href="#navidad">${ICONS.tree}<b>Navidad</b><span class="muted small">3 entrantes calientes, sopa y postre</span></a>
+      <a class="card tile" href="#compra">${ICONS.cart}<b>Compra</b><span class="muted small">Lista unificada de los dos días</span></a>
+      <a class="card tile" href="#plan">${ICONS.clock}<b>Planificación</b><span class="muted small">Del 23 al 25, con horas</span></a>
+    </div>
+    <div class="grid-4" style="margin-top:12px">
+      <div class="card stat" style="grid-column:span 2"><div class="num">${sp.pct}%</div><div class="lbl">Compra · ${sp.done} de ${sp.total} productos resueltos</div><div class="progress"><i style="width:${sp.pct}%"></i></div></div>
+      <div class="card stat"><div class="num">${done}/${TASKS.length}</div><div class="lbl">Tareas de cocina</div><div class="progress"><i style="width:${Math.round(done/TASKS.length*100)}%"></i></div></div>
+      <div class="card stat"><div class="num">${rxDone}/${rxTotal}</div><div class="lbl">Recetas completadas</div><div class="progress"><i style="width:${Math.round(rxDone/rxTotal*100)}%"></i></div></div>
+    </div>
+    <hr class="rule">
+    <div class="grid-2">
+      <div class="card menu-sum"><div class="eyebrow">Cena</div><h3>Nochebuena</h3><div class="date">Martes 24 de diciembre · cena a las ${esc(state.times.nb)}</div>${sum("nb")}</div>
+      <div class="card menu-sum"><div class="eyebrow">Comida</div><h3>Navidad</h3><div class="date">Miércoles 25 de diciembre · comida a las ${esc(state.times.nav)}</div>${sum("nav")}</div>
+    </div>
+    <hr class="rule">
+    <div class="card" style="padding:18px">
+      <h3 style="margin-bottom:4px">Copia de seguridad del progreso</h3>
+      <p class="muted small">${STORAGE_OK ? "Se guarda automáticamente en este dispositivo." : "Este entorno no permite guardar automáticamente."} Para pasar el progreso a otro móvil o protegerlo, exporta un código y pégalo en el otro dispositivo.</p>
+      <div class="toolbar"><button class="btn sm" data-act="export">${ICONS.copy} Exportar progreso</button><button class="btn sm" data-act="import">Importar progreso</button></div>
+    </div>
+  </div>`;
+}
+
+function renderMenu(day){
+  const el = $(day === "nb" ? "#v-nochebuena" : "#v-navidad");
+  const html = ["ent","pri","pos"].map(c => {
+    const list = RECIPES.filter(r => r.day === day && r.course === c);
+    let note = "";
+    if (day === "nb" && c === "pri") note = `<p class="notice" style="margin:6px 0 14px">Cada principal es para una parte de la mesa: <b>cordero para 2 personas</b> y <b>zarzuela solo para 1</b>.</p>`;
+    if (day === "nav" && c === "ent") note = `<p class="muted small" style="margin:4px 0 12px">Solo entrantes calientes.</p>`;
+    return `<div class="course"><h3>${COURSEN[c]}</h3></div>${note}<div class="dish-grid">${list.map(dishCard).join("")}</div>`;
+  }).join("");
+  el.innerHTML = `<div class="wrap"><div class="menu-head"><div class="eyebrow">${day==="nb"?"24 de diciembre · Cena":"25 de diciembre · Comida"}</div><h2>Menú de ${DAYN[day]}</h2><div class="date">3 comensales · ${day==="nb"?"cena a las "+esc(state.times.nb):"comida a las "+esc(state.times.nav)}</div></div>${html}<div style="height:20px"></div></div>`;
+}
+function dishCard(r){
+  const p = stepsProgress(r);
+  const meta = r.simple
+    ? `<span class="chip">Sin elaboración</span><span class="chip">${esc(r.items.map(i=>i.t).join(" · "))}</span>`
+    : `<span class="chip">Prep. ${fmtMin(r.prep)}</span><span class="chip">Cocción ${fmtMin(r.cook)}</span><span class="chip gold">Total ${fmtMin(totalMin(r))}</span><span class="chip ${r.diff.startsWith('Media')?'wine':'green'}">${esc(r.diff)}</span>`;
+  return `<article class="card dish">
+    ${photoHTML(r)}
+    <div class="dish-body">
+      <span class="chip ${r.servNote?'wine':''}" style="align-self:flex-start">${esc(r.serv)}</span>
+      <h4>${esc(r.name)}</h4>
+      <p>${esc(r.short)}</p>
+      ${r.simple?"":`<div class="meta">${meta}</div>`}
+      ${r.simple?`<div class="meta">${meta}</div>`:""}
+      <div class="dish-foot">
+        ${r.simple?'<span></span>':`<div class="mini-prog" title="Progreso de la elaboración"><div class="progress"><i style="width:${p}%"></i></div><span class="small muted">${p}% hecho</span></div>`}
+        <a class="btn ${r.simple?'':'primary'} sm" href="#receta/${r.id}">${r.simple?'Cantidades y presentación':'Ver receta'}</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* ---------- Modal de receta ---------- */
+let lastFocus = null;
+function openRecipe(id){
+  const r = recipe(id); if (!r) return;
+  lastFocus = document.activeElement;
+  const sp = state.steps[r.id] || {};
+  let n = 0;
+  const stepsHTML = (r.steps||[]).map((s) => {
+    if (s.h) return `<li class="step-h">${esc(s.h)}</li>`;
+    const k = n++; const done = !!sp[k];
+    return `<li class="step ${done?'done':''}"><input type="checkbox" id="st-${r.id}-${k}" data-step="${k}" ${done?'checked':''}><label for="st-${r.id}-${k}"><b class="st"><span class="n">${k+1}.</span>${esc(s.st)}</b>${esc(s.d)}</label></li>`;
+  }).join("");
+  const ingList = items => `<ul class="ing-list">${items.map(it => `<li><span>${esc(it.t)}${it.opt?'<span class="opt">opcional / decoración</span>':''}</span></li>`).join("")}</ul>`;
+  const ingHTML = r.groups ? r.groups.map(g => `<div class="ing-group">${esc(g.g)}</div>${ingList(g.items)}`).join("") : ingList(r.items);
+  const list = (arr, cls) => arr && arr.length ? `<ul class="bullets ${cls||''}">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const total = stepsOf(r).length;
+  $("#sheet").innerHTML = `
+    <div class="sheet-close"><span class="t">${esc(r.name)}</span><button class="icon-btn" data-close aria-label="Cerrar receta">${ICONS.close}</button></div>
+    ${photoHTML(r, "rx-photo")}
+    <div class="rx">
+      <div class="eyebrow">${DAYN[r.day]} · ${COURSEN[r.course]}</div>
+      <h2 id="rx-title">${esc(r.name)}</h2>
+      <p class="lead">${esc(r.short)}</p>
+      <div class="facts">
+        <div class="fact"><span>Raciones</span><b>${esc(r.serv)}</b></div>
+        <div class="fact"><span>Preparación</span><b>${fmtMin(r.prep)}</b></div>
+        <div class="fact"><span>Cocción</span><b>${fmtMin(r.cook)}</b></div>
+        <div class="fact"><span>Total activo</span><b>${fmtMin(totalMin(r))}</b></div>
+        <div class="fact"><span>Reposo</span><b>${esc(r.rest||"—")}</b></div>
+        <div class="fact"><span>Dificultad</span><b>${esc(r.diff)}</b></div>
+        <div class="fact" style="grid-column:span 2"><span>Horno</span><b>${esc(r.oven||"No se usa")}</b></div>
+      </div>
+      ${r.review ? `<div class="box adj"><b>Revisión culinaria y ajustes</b>${list(r.review)}</div>` : ""}
+      <h3>Ingredientes</h3>${ingHTML}
+      ${r.tools ? `<h3>Utensilios</h3>${list(r.tools)}` : ""}
+      <h3>${r.simple ? "Preparación" : "Elaboración"}</h3>
+      <div class="rx-prog"><div class="progress"><i id="rx-bar" style="width:${stepsProgress(r)}%"></i></div><span class="small muted" id="rx-count">${Object.values(sp).filter(Boolean).length}/${total}</span><button class="btn sm ghost" data-act="reset-rx" data-id="${r.id}">${ICONS.reset} Reiniciar</button></div>
+      <ol class="steps" data-rx="${r.id}">${stepsHTML}</ol>
+      ${r.tips ? `<h3>Consejos</h3>${list(r.tips)}` : ""}
+      ${r.errors ? `<h3>Errores que debemos evitar</h3><div class="box err">${list(r.errors)}</div>` : ""}
+      ${r.storage ? `<h3>Conservación y preparación anticipada</h3><p>${esc(r.storage)}</p>` : ""}
+      ${r.plating ? `<h3>Presentación</h3><p>${esc(r.plating)}</p>` : ""}
+      <p style="margin-top:28px"><button class="btn" data-close>Volver</button></p>
+    </div>`;
+  $("#modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#sheet").scrollTop = 0;
+  setTimeout(() => { const b = $("#sheet [data-close]"); b && b.focus(); }, 30);
+}
+function closeRecipe(){
+  $("#modal").classList.remove("open");
+  document.body.style.overflow = "";
+  if (location.hash.startsWith("#receta/")){
+    const back = sessionPrev || "inicio";
+    history.replaceState(null, "", "#" + back);
+    route();
+  }
+  lastFocus && lastFocus.focus && lastFocus.focus();
+}
+
+/* ---------- Lista de la compra ---------- */
+function renderShop(){
+  const ui = state.ui;
+  const all = aggregate(ui.day);
+  const q = (ui.search || "").trim().toLowerCase();
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const nq = norm(q);
+  const pending = a => { const s = state.shop[a.id]||{}; return !s.b && !isHome(a); };
+  const filtered = all.filter(a => (ui.cat === "all" || String(a.ing.c) === ui.cat) && (!nq || norm(a.ing.n).includes(nq)) && (!ui.pending || pending(a)));
+  const manual = state.manual.filter(m => (ui.cat === "all" || String(m.c) === ui.cat) && (!nq || norm(m.n).includes(nq)) && (!ui.pending || !m.b));
+  const totalAll = all.length + state.manual.length;
+  const done = all.filter(a => !pending(a)).length + state.manual.filter(m=>m.b).length;
+  const pct = totalAll ? Math.round(done/totalAll*100) : 0;
+
+  const catsHTML = CATS.map(c => {
+    const rows = filtered.filter(a => a.ing.c === c.id).sort((x,y)=>x.ing.n.localeCompare(y.ing.n,"es"));
+    const mrows = manual.filter(m => m.c === c.id);
+    if (!rows.length && !mrows.length) return "";
+    const catAll = all.filter(a => a.ing.c === c.id);
+    const cdone = catAll.filter(a=>!pending(a)).length;
+    return `<div class="cat"><div class="cat-head"><div><h3>${c.id}. ${esc(c.n)}</h3><span class="c">${cdone}/${catAll.length} resueltos</span></div><button class="btn sm no-print" data-act="cat-all" data-cat="${c.id}">Marcar categoría</button></div>
+      ${rows.map(itemRow).join("")}${mrows.map(manualRow).join("")}</div>`;
+  }).join("");
+
+  $("#v-compra").innerHTML = `<div class="wrap section">
+    <div class="print-only"><h2>Lista de la compra · Navidad 2026</h2><p>${ui.day==="all"?"Nochebuena y Navidad":DAYN[ui.day]} · 3 comensales</p></div>
+    <div class="no-print"><div class="eyebrow">Para los dos días</div><h2>Lista de la compra</h2></div>
+    <div class="card shop-summary no-print">
+      <div class="row"><b>${done} de ${totalAll} resueltos</b><span class="muted small">${totalAll-done} pendientes · ${pct}%</span></div>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <p class="muted small" style="margin:0">Las cantidades se calculan a partir de las recetas. «Necesario» es lo que se usa al cocinar; «Comprar» es el formato comercial redondeado.</p>
+    </div>
+    <div class="toolbar no-print" style="margin-top:14px">
+      <div class="seg" role="group" aria-label="Filtrar por celebración">
+        ${[["all","Ambos"],["nb","Nochebuena"],["nav","Navidad"]].map(([v,l])=>`<button data-act="day" data-v="${v}" aria-pressed="${ui.day===v}">${l}</button>`).join("")}
+      </div>
+      <select class="field" data-act="cat" aria-label="Filtrar por categoría"><option value="all">Todas las categorías</option>${CATS.map(c=>`<option value="${c.id}" ${ui.cat===String(c.id)?'selected':''}>${esc(c.n)}</option>`).join("")}</select>
+      <label class="toggle"><input type="checkbox" data-act="pending" ${ui.pending?'checked':''}> Solo pendientes</label>
+    </div>
+    <div class="toolbar no-print" style="margin-top:8px">
+      <input class="field search" type="search" placeholder="Buscar ingrediente…" aria-label="Buscar ingrediente" value="${esc(ui.search||"")}" data-act="search">
+    </div>
+    <div class="toolbar no-print" style="margin-top:8px">
+      <button class="btn sm" data-act="add">${ICONS.plus} Añadir producto</button>
+      <button class="btn sm" data-act="copy">${ICONS.copy} Copiar pendientes</button>
+      <button class="btn sm" data-act="print">${ICONS.print} Imprimir</button>
+      <button class="btn sm" data-act="reset-shop">${ICONS.reset} Reiniciar lista</button>
+    </div>
+    ${catsHTML || `<div class="empty">No hay productos con estos filtros.</div>`}
+  </div>`;
+}
+function itemRow(a){
+  const s = state.shop[a.id] || {};
+  const home = isHome(a);
+  const days = [...a.days].map(d => `<span class="badge-day">${d==="nb"?"24":"25"}</span>`).join("");
+  const buy = s.o || a.buy;
+  const uses = a.uses.map(u => `<div>• <a href="#receta/${u.r.id}">${esc(u.r.name)}</a> (${DAYN[u.r.day]}): ${esc(u.t)}${u.opt?' — opcional':''}</div>`).join("");
+  return `<div class="item ${s.b?'bought':''} ${home?'home':''}" data-id="${a.id}">
+    <input class="chk" type="checkbox" id="b-${a.id}" data-act="buy" ${s.b?'checked':''} aria-label="Comprado: ${esc(a.ing.n)}">
+    <label for="b-${a.id}"><span class="name">${esc(a.ing.n)}</span>${a.allOpt?'<span class="badge-opt">Opcional · decoración</span>':''}${days}
+      <div class="qty"><span>Necesario: <b>${esc(a.need)}</b></span><span>Comprar: <b>${esc(buy)}</b>${s.o?' <em class="small">(editado)</em>':''}</span>${home?'<span><b>Ya lo tenemos</b></span>':''}</div>
+      ${a.ing.note?`<div class="small muted">${esc(a.ing.note)}</div>`:''}
+    </label>
+    <div class="acts no-print">
+      <button class="btn sm ghost" data-act="uses" aria-expanded="false">Recetas (${a.uses.length})</button>
+      <button class="btn sm ghost" data-act="home" aria-pressed="${home}">${home?'✓ En casa':'En casa'}</button>
+      <button class="btn sm ghost" data-act="edit">Editar</button>
+    </div>
+    <div class="uses">${uses}</div>
+  </div>`;
+}
+function manualRow(m){
+  return `<div class="item ${m.b?'bought':''}" data-mid="${m.id}">
+    <input class="chk" type="checkbox" id="m-${m.id}" data-act="mbuy" ${m.b?'checked':''} aria-label="Comprado: ${esc(m.n)}">
+    <label for="m-${m.id}"><span class="name">${esc(m.n)}</span><span class="badge-day">añadido</span>
+      <div class="qty"><span>Comprar: <b>${esc(m.q||"—")}</b></span></div></label>
+    <div class="acts no-print"><button class="btn sm ghost" data-act="mdel">Eliminar</button></div>
+  </div>`;
+}
+function shopText(){
+  const all = aggregate(state.ui.day);
+  const lines = [`LISTA DE LA COMPRA · NAVIDAD 2026 (${state.ui.day==="all"?"24 y 25":DAYN[state.ui.day]})`, ""];
+  CATS.forEach(c => {
+    const rows = all.filter(a => a.ing.c === c.id && !(state.shop[a.id]||{}).b && !isHome(a));
+    const mrows = state.manual.filter(m => m.c === c.id && !m.b);
+    if (!rows.length && !mrows.length) return;
+    lines.push(c.n.toUpperCase());
+    rows.forEach(a => lines.push(`☐ ${a.ing.n} — ${(state.shop[a.id]||{}).o || a.buy}${a.hasQ?` (necesario: ${a.need})`:""}${a.allOpt?" [opcional]":""}`));
+    mrows.forEach(m => lines.push(`☐ ${m.n}${m.q?" — "+m.q:""}`));
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+/* ---------- Planificación ---------- */
+function renderPlan(){
+  const done = TASKS.filter(t => state.tasks[t.id]).length;
+  const pct = Math.round(done/TASKS.length*100);
+  const blocks = BLOCKS.map(b => {
+    const list = TASKS.filter(t => t.b === b.id).map(t => ({t, m:taskTime(t)})).sort((x,y)=>x.m-y.m || x.t.id.localeCompare(y.t.id));
+    const bd = list.filter(x=>state.tasks[x.t.id]).length;
+    return `<div class="block"><div class="block-head"><div><h3>${esc(b.n)}</h3><span class="small muted">${esc(b.sub)}</span></div><span class="small muted">${bd}/${list.length}</span></div>
+      ${list.map(({t,m}) => `<div class="task ${state.tasks[t.id]?'done':''}">
+        <input type="checkbox" id="${t.id}" data-act="task" ${state.tasks[t.id]?'checked':''} aria-label="${esc(t.t)}">
+        <time>${min2hm(m)}</time>
+        <div><label for="${t.id}" class="tt">${esc(t.t)}</label><div class="td">${esc(t.d)}</div>
+          <div class="tm"><span class="chip">${fmtMin(t.dur)}</span>${t.oven?`<span class="chip gold">Horno ${esc(t.oven)}</span>`:""}${t.r?`<a class="chip green" href="#receta/${t.r}">${esc(recipe(t.r).name)}</a>`:""}</div></div>
+      </div>`).join("")}</div>`;
+  }).join("");
+  $("#v-plan").innerHTML = `<div class="wrap section">
+    <div class="eyebrow">Del 23 al 25 de diciembre</div><h2>Planificación de cocina</h2>
+    <p class="muted">Un único horno: el orden está pensado para que no coincidan dos temperaturas distintas. Al cambiar las horas se recalculan todos los horarios del 24 y del 25.</p>
+    <div class="card times">
+      <label>Cena de Nochebuena (24)<input type="time" data-act="time" data-k="nb" value="${esc(state.times.nb)}"></label>
+      <label>Comida de Navidad (25)<input type="time" data-act="time" data-k="nav" value="${esc(state.times.nav)}"></label>
+    </div>
+    <div class="card" style="padding:14px 16px;margin-top:12px"><div class="row" style="display:flex;justify-content:space-between"><b>${done} de ${TASKS.length} tareas</b><span class="muted small">${pct}%</span></div><div class="progress" style="margin-top:8px"><i style="width:${pct}%"></i></div></div>
+    <div class="notice" style="margin-top:12px"><b>Cocina durante la comida, reducida al mínimo:</b> el 24, 8 min de zarzuela y recalentar el cordero al retirar los entrantes; el 25, los galets se cuecen solos con temporizador mientras se toman los entrantes. Cocinarlos antes los pasaría de punto.</div>
+    ${blocks}
+    <p style="margin-top:22px"><button class="btn sm" data-act="reset-plan">${ICONS.reset} Reiniciar planificación</button></p>
+  </div>`;
+}
+
+/* =========================================================
+   5. DIÁLOGOS, PORTAPAPELES Y AVISOS (sin alert/confirm nativos:
+      suelen estar bloqueados en iframes de Google Sites)
+   ========================================================= */
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2400); }
+function dialog(html, onOk){
+  const d = $("#dlg"); $("#dlg-box").innerHTML = html; d.classList.add("open");
+  const f = $("#dlg-box").querySelector("input,textarea,select,button"); f && f.focus();
+  d._ok = onOk;
+}
+function closeDialog(){ $("#dlg").classList.remove("open"); $("#dlg")._ok = null; }
+function confirmDlg(title, text, okLabel, onOk){
+  dialog(`<h3 id="dlg-title">${esc(title)}</h3><p>${esc(text)}</p><div class="acts"><button class="btn" data-dlg-cancel>Cancelar</button><button class="btn wine" data-dlg-ok>${esc(okLabel)}</button></div>`, onOk);
+}
+async function copyText(text){
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); toast("Copiado al portapapeles"); return; } } catch(e){}
+  const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e){}
+  ta.remove();
+  if (ok) { toast("Copiado al portapapeles"); return; }
+  dialog(`<h3 id="dlg-title">Copiar manualmente</h3><p class="small muted">Este entorno no permite copiar automáticamente. Mantén pulsado el texto y elige «Copiar».</p><textarea rows="10" readonly>${esc(text)}</textarea><div class="acts"><button class="btn primary" data-dlg-cancel>Cerrar</button></div>`);
+  const t = $("#dlg-box textarea"); t.focus(); t.select();
+}
+
+/* =========================================================
+   6. ENRUTADO Y EVENTOS
+   ========================================================= */
+let sessionPrev = "inicio";
+function route(){
+  const h = (location.hash || "#inicio").slice(1);
+  if (h.startsWith("receta/")){
+    const id = h.split("/")[1];
+    if (!document.querySelector(".view.active")) showView(sessionPrev);
+    openRecipe(id); return;
+  }
+  if ($("#modal").classList.contains("open")){ $("#modal").classList.remove("open"); document.body.style.overflow = ""; }
+  const id = ROUTES.some(r=>r.id===h) ? h : "inicio";
+  sessionPrev = id;
+  showView(id);
+}
+function showView(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "v-" + id));
+  renderNav(id);
+  ({inicio:renderHome, nochebuena:()=>renderMenu("nb"), navidad:()=>renderMenu("nav"), compra:renderShop, plan:renderPlan})[id]();
+  window.scrollTo(0,0);
+}
+function rerender(){ const a = document.querySelector(".view.active"); if (!a) return; const id = a.id.slice(2); ({inicio:renderHome, nochebuena:()=>renderMenu("nb"), navidad:()=>renderMenu("nav"), compra:renderShop, plan:renderPlan})[id](); }
+
+window.addEventListener("hashchange", route);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape"){ if ($("#dlg").classList.contains("open")) closeDialog(); else if ($("#modal").classList.contains("open")) closeRecipe(); }
+});
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-close],[data-dlg-cancel],[data-dlg-ok],[data-act]");
+  if (!t) return;
+  if (t.hasAttribute("data-close")) { e.preventDefault(); closeRecipe(); return; }
+  if (t.hasAttribute("data-dlg-cancel")) { closeDialog(); return; }
+  if (t.hasAttribute("data-dlg-ok")) { const fn = $("#dlg")._ok; const keep = fn && fn() === false; if (!keep) closeDialog(); return; }
+  const act = t.dataset.act;
+  const row = t.closest(".item");
+  switch (act){
+    case "day": state.ui.day = t.dataset.v; save(); renderShop(); break;
+    case "uses": row.classList.toggle("show-uses"); t.setAttribute("aria-expanded", row.classList.contains("show-uses")); break;
+    case "home": { const id = row.dataset.id; const s = shopState(id); const a = {ing:ING[id], id}; s.h = !isHome(a); save(); renderShop(); break; }
+    case "edit": {
+      const id = row.dataset.id; const a = aggregate(state.ui.day).find(x=>x.id===id); const s = shopState(id);
+      dialog(`<h3 id="dlg-title">Cantidad de compra</h3><p class="small muted">${esc(a.ing.n)} · necesario: ${esc(a.need)} · sugerido: ${esc(a.buy)}</p><label>Qué comprar<input id="dlg-in" value="${esc(s.o||a.buy)}"></label><div class="acts"><button class="btn ghost" data-act="edit-clear" data-id="${id}">Volver al sugerido</button><button class="btn" data-dlg-cancel>Cancelar</button><button class="btn primary" data-dlg-ok>Guardar</button></div>`,
+        () => { const v = $("#dlg-in").value.trim(); s.o = v && v !== a.buy ? v : ""; save(); renderShop(); });
+      break; }
+    case "edit-clear": { shopState(t.dataset.id).o = ""; save(); closeDialog(); renderShop(); break; }
+    case "cat-all": {
+      const c = +t.dataset.cat; const list = aggregate(state.ui.day).filter(a=>a.ing.c===c);
+      const allDone = list.every(a => (state.shop[a.id]||{}).b || isHome(a));
+      list.forEach(a => { if (!isHome(a)) shopState(a.id).b = !allDone; });
+      state.manual.filter(m=>m.c===c).forEach(m => m.b = !allDone);
+      save(); renderShop(); toast(allDone ? "Categoría desmarcada" : "Categoría marcada como comprada"); break; }
+    case "mdel": { const id = row.dataset.mid; state.manual = state.manual.filter(m=>m.id!==id); save(); renderShop(); break; }
+    case "add":
+      dialog(`<h3 id="dlg-title">Añadir producto</h3><label>Producto<input id="dlg-n" placeholder="p. ej. Vino tinto para la cena"></label><label>Cantidad<input id="dlg-q" placeholder="p. ej. 2 botellas"></label><label>Categoría<select id="dlg-c">${CATS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("")}</select></label><div class="acts"><button class="btn" data-dlg-cancel>Cancelar</button><button class="btn primary" data-dlg-ok>Añadir</button></div>`,
+        () => { const n = $("#dlg-n").value.trim(); if (!n){ $("#dlg-n").focus(); return false; } state.manual.push({id:"m"+Date.now(), n, q:$("#dlg-q").value.trim(), c:+$("#dlg-c").value, b:false}); save(); renderShop(); toast("Producto añadido"); });
+      break;
+    case "copy": copyText(shopText()); break;
+    case "print":
+      try { window.print(); } catch(err) { toast("La impresión está bloqueada aquí: usa «Copiar» o abre la app en una pestaña propia."); }
+      break;
+    case "reset-shop": confirmDlg("Reiniciar la lista", "Se borrarán los productos comprados, los marcados como «en casa», las cantidades editadas y los productos añadidos a mano.", "Reiniciar", () => { state.shop = {}; state.manual = []; save(); renderShop(); toast("Lista reiniciada"); }); break;
+    case "reset-plan": confirmDlg("Reiniciar la planificación", "Se desmarcarán todas las tareas. Las horas configuradas se mantienen.", "Reiniciar", () => { state.tasks = {}; save(); renderPlan(); }); break;
+    case "reset-rx": { const id = t.dataset.id; confirmDlg("Reiniciar receta", "Se desmarcarán todos los pasos de esta receta.", "Reiniciar", () => { delete state.steps[id]; save(); openRecipe(id); }); break; }
+    case "export": {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      copyText(code); break; }
+    case "import":
+      dialog(`<h3 id="dlg-title">Importar progreso</h3><p class="small muted">Pega el código exportado desde otro dispositivo. Sustituirá el progreso actual.</p><textarea id="dlg-code" rows="6"></textarea><div class="acts"><button class="btn" data-dlg-cancel>Cancelar</button><button class="btn primary" data-dlg-ok>Importar</button></div>`,
+        () => { try { const s = JSON.parse(decodeURIComponent(escape(atob($("#dlg-code").value.trim())))); state = Object.assign(DEFAULT_STATE(), s); save(); rerender(); toast("Progreso importado"); } catch(err){ toast("Código no válido"); return false; } });
+      break;
+  }
+});
+
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.step != null){
+    const rid = t.closest("[data-rx]").dataset.rx; const k = t.dataset.step;
+    (state.steps[rid] || (state.steps[rid] = {}))[k] = t.checked; save();
+    t.closest(".step").classList.toggle("done", t.checked);
+    const r = recipe(rid); $("#rx-bar").style.width = stepsProgress(r) + "%";
+    $("#rx-count").textContent = Object.values(state.steps[rid]).filter(Boolean).length + "/" + stepsOf(r).length;
+    return;
+  }
+  switch (t.dataset.act){
+    case "buy": shopState(t.closest(".item").dataset.id).b = t.checked; save(); renderShop(); break;
+    case "mbuy": { const m = state.manual.find(x=>x.id===t.closest(".item").dataset.mid); m.b = t.checked; save(); renderShop(); break; }
+    case "cat": state.ui.cat = t.value; save(); renderShop(); break;
+    case "pending": state.ui.pending = t.checked; save(); renderShop(); break;
+    case "task": state.tasks[t.id] = t.checked; save(); renderPlan(); break;
+    case "time": if (t.value){ state.times[t.dataset.k] = t.value; save(); renderPlan(); toast("Horarios recalculados"); } break;
+  }
+});
+let searchTimer;
+document.addEventListener("input", e => {
+  if (e.target.dataset.act !== "search") return;
+  clearTimeout(searchTimer);
+  const v = e.target.value;
+  searchTimer = setTimeout(() => {
+    state.ui.search = v; save(); renderShop();
+    const s = $('[data-act="search"]'); if (s){ s.focus(); s.setSelectionRange(v.length, v.length); }
+  }, 220);
+});
+
+route();
+</script>
+</body>
+</html>
